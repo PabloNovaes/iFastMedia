@@ -1,85 +1,69 @@
 "use client"
 
 import { useState } from "react"
-import { Search, Zap, Menu, X } from "lucide-react"
+import { Zap, Menu, X, ArrowRight } from "lucide-react"
 import Link from "next/link"
 import { motion, AnimatePresence } from "motion/react"
 
 const navLinks = [
   { href: "#about", label: "Chi Siamo" },
   { href: "#services", label: "Servizi" },
-  { href: "#pricing", label: "Prezzi" },
   { href: "#projects", label: "Progetti" },
+  { href: "#faq", label: "FAQ" },
 ]
+
+function Logo({ size = "text-xl" }: { size?: string }) {
+  return (
+    <Link href="/" className="flex items-center gap-0.5">
+      <span className={`font-heading font-bold ${size} tracking-tight text-white`}>iFA</span>
+      <Zap className="w-[1.1em] h-[1.1em] text-sky-400 fill-sky-400 -mx-0.5" />
+      <span className={`font-heading font-bold ${size} tracking-tight text-white`}>T</span>
+      <span className={`font-heading font-bold ${size} tracking-tight text-sky-400 ml-0.5`}>Media</span>
+    </Link>
+  )
+}
 
 export function Header() {
   const [mobileMenuOpen, setMobileMenuOpen] = useState(false)
 
   return (
-    <motion.header 
+    <motion.header
       initial={{ y: -20, opacity: 0 }}
       animate={{ y: 0, opacity: 1 }}
       transition={{ duration: 0.5, ease: "easeOut" }}
-      className="w-full py-4 px-6 md:px-12 lg:px-20 sticky top-0 z-50 bg-background/80 backdrop-blur-md"
+      className="w-full py-4 px-6 md:px-12 lg:px-20 sticky top-0 z-50 bg-background/70 backdrop-blur-xl border-b border-white/8"
     >
-      <nav className="flex items-center justify-between max-w-7xl mx-auto">
-        <Link href="/" className="flex items-center gap-0.5">
-          <span className="font-bold text-xl tracking-tight text-foreground">i</span>
-          <span className="font-bold text-xl tracking-tight text-foreground">FA</span>
-          <Zap className="w-5 h-5 text-[#22B8CF] fill-[#22B8CF] -mx-0.5" />
-          <span className="font-bold text-xl tracking-tight text-foreground">T</span>
-          <span className="font-bold text-xl tracking-tight text-[#22B8CF] ml-0.5">Media</span>
-        </Link>
+      <nav className="flex items-center justify-between max-w-6xl mx-auto">
+        <Logo />
 
         <div className="hidden md:flex items-center gap-8">
-          {navLinks.map((link, index) => (
-            <motion.div
+          {navLinks.map((link) => (
+            <Link
               key={link.href}
-              initial={{ y: -10, opacity: 0 }}
-              animate={{ y: 0, opacity: 1 }}
-              transition={{ duration: 0.3, delay: index * 0.1 }}
+              href={link.href}
+              className="text-sm text-white/60 hover:text-white transition-colors duration-200"
             >
-              <Link 
-                href={link.href} 
-                className="text-sm tracking-wide text-muted-foreground hover:text-foreground transition-colors duration-200"
-              >
-                {link.label}
-              </Link>
-            </motion.div>
+              {link.label}
+            </Link>
           ))}
         </div>
 
-        <div className="flex items-center gap-4">
-          <motion.button 
-            whileHover={{ scale: 1.05 }}
-            whileTap={{ scale: 0.95 }}
-            className="p-2 hover:bg-muted rounded-full transition-colors"
+        <div className="flex items-center gap-3">
+          <Link
+            href="#contact"
+            className="hidden sm:inline-flex items-center gap-2 bg-sky-500 hover:bg-sky-400 text-gray-950 px-4 py-2.5 rounded-full text-sm font-semibold transition-colors duration-200"
           >
-            <Search className="w-4 h-4" />
-          </motion.button>
-          
-          <motion.div
-            initial={{ x: 20, opacity: 0 }}
-            animate={{ x: 0, opacity: 1 }}
-            transition={{ duration: 0.4, delay: 0.3 }}
-          >
-            <Link
-              href="#contact"
-              className="hidden sm:flex items-center gap-2 bg-foreground text-background px-4 py-2.5 rounded-full text-sm font-medium hover:bg-foreground/90 transition-colors"
-            >
-              Contattaci
-              <span className="text-xs">→</span>
-            </Link>
-          </motion.div>
+            Contattaci
+            <ArrowRight className="w-4 h-4" />
+          </Link>
 
-          {/* Mobile Menu Button */}
-          <motion.button
-            whileTap={{ scale: 0.9 }}
+          <button
             onClick={() => setMobileMenuOpen(!mobileMenuOpen)}
-            className="md:hidden p-2 hover:bg-muted rounded-full transition-colors"
+            aria-label="Apri menu"
+            className="md:hidden p-2 rounded-full text-white/80 hover:bg-white/5 transition-colors"
           >
             {mobileMenuOpen ? <X className="w-5 h-5" /> : <Menu className="w-5 h-5" />}
-          </motion.button>
+          </button>
         </div>
       </nav>
 
@@ -90,42 +74,30 @@ export function Header() {
             initial={{ opacity: 0, height: 0 }}
             animate={{ opacity: 1, height: "auto" }}
             exit={{ opacity: 0, height: 0 }}
-            transition={{ duration: 0.3, ease: "easeInOut" }}
+            transition={{ type: "spring", stiffness: 400, damping: 30 }}
             className="md:hidden overflow-hidden"
           >
-            <div className="max-w-7xl mx-auto py-6 space-y-4">
-              {navLinks.map((link, index) => (
-                <motion.div
+            <div className="max-w-6xl mx-auto py-5 space-y-1">
+              {navLinks.map((link) => (
+                <Link
                   key={link.href}
-                  initial={{ x: -20, opacity: 0 }}
-                  animate={{ x: 0, opacity: 1 }}
-                  exit={{ x: -20, opacity: 0 }}
-                  transition={{ duration: 0.2, delay: index * 0.05 }}
+                  href={link.href}
+                  onClick={() => setMobileMenuOpen(false)}
+                  className="block py-3 text-base font-medium text-white/80 hover:text-sky-400 transition-colors border-b border-white/8"
                 >
-                  <Link
-                    href={link.href}
-                    onClick={() => setMobileMenuOpen(false)}
-                    className="block py-3 text-lg font-medium text-foreground hover:text-[#22B8CF] transition-colors border-b border-border"
-                  >
-                    {link.label}
-                  </Link>
-                </motion.div>
+                  {link.label}
+                </Link>
               ))}
-              <motion.div
-                initial={{ y: 10, opacity: 0 }}
-                animate={{ y: 0, opacity: 1 }}
-                transition={{ duration: 0.3, delay: 0.2 }}
-                className="pt-4"
-              >
+              <div className="pt-4">
                 <Link
                   href="#contact"
                   onClick={() => setMobileMenuOpen(false)}
-                  className="inline-flex items-center gap-2 bg-[#22B8CF] text-white px-6 py-3 rounded-full text-sm font-medium w-full justify-center"
+                  className="inline-flex items-center justify-center gap-2 bg-sky-500 hover:bg-sky-400 text-gray-950 px-6 py-3 rounded-full text-sm font-semibold w-full transition-colors"
                 >
                   Contattaci
-                  <span>→</span>
+                  <ArrowRight className="w-4 h-4" />
                 </Link>
-              </motion.div>
+              </div>
             </div>
           </motion.div>
         )}

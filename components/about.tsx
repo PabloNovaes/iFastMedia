@@ -2,8 +2,9 @@
 
 import Image from "next/image"
 import Link from "next/link"
-import { Users } from "lucide-react"
+import { Users, ArrowRight } from "lucide-react"
 import { motion } from "motion/react"
+import { FadeIn } from "@/components/fade-in"
 
 const stats = [
   { value: "440+", label: "Progetti Completati" },
@@ -13,40 +14,29 @@ const stats = [
 
 export function About() {
   return (
-    <section id="about" className="w-full px-6 md:px-12 lg:px-20 py-16 md:py-24">
-      <div className="max-w-7xl mx-auto">
-        <motion.div 
-          initial={{ y: 20, opacity: 0 }}
-          whileInView={{ y: 0, opacity: 1 }}
-          viewport={{ once: true, margin: "-100px" }}
-          transition={{ duration: 0.5 }}
-          className="text-center mb-12"
-        >
-          <div className="inline-flex items-center gap-2 bg-cyan-50 border border-cyan-100 rounded-full px-4 py-2 mb-8">
-            <div className="w-6 h-6 bg-[#22B8CF] rounded-full flex items-center justify-center">
-              <Users className="w-3 h-3 text-white" />
-            </div>
-            <span className="text-xs font-medium tracking-widest uppercase">Chi Siamo</span>
+    <section id="about" className="w-full px-6 py-24 mx-auto max-w-5xl">
+      <div className="text-center mb-12">
+        <FadeIn className="flex justify-center">
+          <div className="flex w-fit items-center gap-1.5 py-1 pl-1.5 pr-3 rounded-full bg-white/[0.04] border border-white/10 text-xs">
+            <span className="flex items-center justify-center w-5 h-5 rounded-full bg-sky-500/15 text-sky-400">
+              <Users className="w-3 h-3" />
+            </span>
+            <span className="uppercase tracking-[0.18em] text-white/70">Chi Siamo</span>
           </div>
+        </FadeIn>
 
-          <h2 className="text-foreground mb-6 text-balance max-w-4xl mx-auto">
-            Progettiamo Soluzioni Uniche Per Aiutare i Brand a Distinguersi e Prosperare in un Panorama Digitale Competitivo
+        <FadeIn delay={0.08} className="mt-8">
+          <h2 className="text-white text-balance max-w-4xl mx-auto">
+            Progettiamo Soluzioni Uniche Per Aiutare i Brand a Distinguersi in un Panorama Digitale Competitivo
           </h2>
-        </motion.div>
+        </FadeIn>
+      </div>
 
-        <div className="grid md:grid-cols-2 gap-12 items-center">
-          <motion.div 
-            initial={{ x: -30, opacity: 0 }}
-            whileInView={{ x: 0, opacity: 1 }}
-            viewport={{ once: true, margin: "-100px" }}
-            transition={{ duration: 0.6 }}
-            className="relative"
-          >
-            <motion.div 
-              whileHover={{ scale: 1.02 }}
-              transition={{ duration: 0.3 }}
-              className="rounded-2xl overflow-hidden shadow-xl shadow-black/10"
-            >
+      <div className="grid md:grid-cols-2 gap-10 items-center">
+        <FadeIn>
+          <div className="relative">
+            <div className="absolute -inset-3 bg-sky-500/10 blur-2xl rounded-3xl" aria-hidden="true" />
+            <div className="relative rounded-2xl overflow-hidden border border-white/10">
               <Image
                 src="https://images.unsplash.com/photo-1600880292203-757bb62b4baf?w=600&h=400&fit=crop"
                 alt="Collaborazione del team"
@@ -54,48 +44,41 @@ export function About() {
                 height={400}
                 className="w-full h-auto object-cover"
               />
-            </motion.div>
-          </motion.div>
-
-          <motion.div
-            initial={{ x: 30, opacity: 0 }}
-            whileInView={{ x: 0, opacity: 1 }}
-            viewport={{ once: true, margin: "-100px" }}
-            transition={{ duration: 0.6, delay: 0.1 }}
-          >
-            <p className="text-muted-foreground text-base md:text-lg mb-8">
-              Uniamo tecnologia all&apos;avanguardia e design creativo, sfruttando il potere di Framer per creare esperienze digitali su misura che elevano il tuo brand e generano risultati.
-            </p>
-
-            <div className="grid grid-cols-3 gap-8 mb-8">
-              {stats.map((stat, index) => (
-                <motion.div
-                  key={stat.label}
-                  initial={{ y: 20, opacity: 0 }}
-                  whileInView={{ y: 0, opacity: 1 }}
-                  viewport={{ once: true }}
-                  transition={{ duration: 0.4, delay: 0.2 + index * 0.1 }}
-                >
-                  <div className="text-3xl md:text-4xl font-bold text-foreground tracking-tight">{stat.value}</div>
-                  <div className="text-sm text-muted-foreground tracking-wide mt-1">{stat.label}</div>
-                </motion.div>
-              ))}
             </div>
+          </div>
+        </FadeIn>
 
-            <motion.div
-              whileHover={{ scale: 1.02 }}
-              whileTap={{ scale: 0.98 }}
-            >
-              <Link
-                href="#contact"
-                className="inline-flex items-center gap-2 bg-[#22B8CF] hover:bg-[#1DA3B8] text-white px-6 py-3.5 rounded-full text-sm font-medium transition-all duration-300 hover:shadow-lg hover:shadow-[#22B8CF]/25"
+        <FadeIn delay={0.1}>
+          <p className="text-white/50 text-base md:text-lg mb-8 leading-relaxed">
+            Uniamo tecnologia all&apos;avanguardia e design creativo per creare esperienze digitali
+            su misura che elevano il tuo brand e generano risultati concreti.
+          </p>
+
+          <div className="grid grid-cols-3 gap-6 mb-8">
+            {stats.map((stat, i) => (
+              <motion.div
+                key={stat.label}
+                initial={{ opacity: 0, y: 12 }}
+                whileInView={{ opacity: 1, y: 0 }}
+                viewport={{ once: true }}
+                transition={{ duration: 0.4, delay: 0.15 + i * 0.08, ease: "easeOut" }}
               >
-                Inizia Ora
-                <span>→</span>
-              </Link>
-            </motion.div>
-          </motion.div>
-        </div>
+                <div className="text-3xl md:text-4xl font-heading font-bold text-white tracking-tight">
+                  {stat.value}
+                </div>
+                <div className="text-sm text-white/45 mt-1">{stat.label}</div>
+              </motion.div>
+            ))}
+          </div>
+
+          <Link
+            href="#contact"
+            className="group inline-flex items-center gap-2 bg-sky-500 hover:bg-sky-400 text-gray-950 px-6 py-3.5 rounded-full text-sm font-semibold transition-all duration-200 hover:shadow-[0_8px_32px_rgba(14,165,233,0.35)]"
+          >
+            Inizia Ora
+            <ArrowRight className="w-4 h-4 transition-transform duration-200 group-hover:translate-x-0.5" />
+          </Link>
+        </FadeIn>
       </div>
     </section>
   )

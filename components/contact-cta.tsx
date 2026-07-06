@@ -1,106 +1,53 @@
 "use client"
 
 import Link from "next/link"
+import { ArrowRight, MessageCircle } from "lucide-react"
 import { motion } from "motion/react"
+import { FadeIn } from "@/components/fade-in"
 
 export function ContactCTA() {
   return (
-    <section id="contact" className="w-full px-6 md:px-12 lg:px-20 py-16 md:py-24">
-      <div className="max-w-4xl mx-auto">
-        <motion.div 
-          initial={{ y: 30, opacity: 0 }}
-          whileInView={{ y: 0, opacity: 1 }}
-          viewport={{ once: true, margin: "-100px" }}
-          transition={{ duration: 0.6 }}
-          className="relative rounded-3xl overflow-hidden bg-gradient-to-br from-cyan-50 to-cyan-100 px-8 py-16 md:py-20"
-        >
-          {/* Decorative animated elements */}
-          <div className="absolute inset-0 overflow-hidden">
-            <motion.div
-              animate={{ 
-                x: [0, 20, 0],
-                y: [0, -10, 0],
-              }}
-              transition={{ duration: 8, repeat: Infinity, ease: "easeInOut" }}
-              className="absolute top-10 left-10 w-20 h-20 bg-[#22B8CF]/10 rounded-full blur-xl"
-            />
-            <motion.div
-              animate={{ 
-                x: [0, -15, 0],
-                y: [0, 15, 0],
-              }}
-              transition={{ duration: 6, repeat: Infinity, ease: "easeInOut" }}
-              className="absolute bottom-10 right-10 w-32 h-32 bg-[#22B8CF]/15 rounded-full blur-2xl"
-            />
-            <svg className="absolute inset-0 w-full h-full opacity-20" viewBox="0 0 800 400" fill="none" xmlns="http://www.w3.org/2000/svg">
-              <motion.path 
-                d="M0 200 Q 100 100, 200 200 T 400 200 T 600 200 T 800 200" 
-                stroke="#22B8CF" 
-                strokeWidth="2" 
-                fill="none"
-                initial={{ pathLength: 0 }}
-                whileInView={{ pathLength: 1 }}
-                transition={{ duration: 2, ease: "easeInOut" }}
-              />
-              <motion.path 
-                d="M0 250 Q 100 150, 200 250 T 400 250 T 600 250 T 800 250" 
-                stroke="#22B8CF" 
-                strokeWidth="2" 
-                fill="none" 
-                opacity="0.5"
-                initial={{ pathLength: 0 }}
-                whileInView={{ pathLength: 1 }}
-                transition={{ duration: 2, delay: 0.3, ease: "easeInOut" }}
-              />
-            </svg>
-          </div>
+    <section id="contact" className="w-full px-6 py-24 mx-auto max-w-5xl">
+      <FadeIn>
+        <div className="relative overflow-hidden rounded-3xl border border-sky-500/25 bg-gradient-to-br from-sky-950/60 via-sky-950/20 to-transparent px-8 py-16 md:py-20">
+          {/* Ambient glows */}
+          <motion.div
+            aria-hidden="true"
+            animate={{ x: [0, 20, 0], y: [0, -12, 0] }}
+            transition={{ duration: 9, repeat: Infinity, ease: "easeInOut" }}
+            className="absolute -top-10 left-10 w-40 h-40 bg-sky-500/20 rounded-full blur-3xl"
+          />
+          <motion.div
+            aria-hidden="true"
+            animate={{ x: [0, -16, 0], y: [0, 14, 0] }}
+            transition={{ duration: 7, repeat: Infinity, ease: "easeInOut" }}
+            className="absolute bottom-0 right-10 w-48 h-48 bg-sky-600/15 rounded-full blur-3xl"
+          />
 
           <div className="relative text-center">
-            <motion.div 
-              initial={{ scale: 0.9, opacity: 0 }}
-              whileInView={{ scale: 1, opacity: 1 }}
-              viewport={{ once: true }}
-              transition={{ duration: 0.4 }}
-              className="inline-flex items-center gap-2 bg-white border border-cyan-200 rounded-full px-4 py-2 mb-8 shadow-sm"
-            >
-              <div className="w-2 h-2 bg-[#22B8CF] rounded-full" />
-              <span className="text-xs font-medium tracking-widest uppercase">Contattaci</span>
-            </motion.div>
+            <div className="flex justify-center">
+              <div className="flex w-fit items-center gap-1.5 py-1 pl-1.5 pr-3 rounded-full bg-black/40 backdrop-blur-xl border border-white/12 text-xs">
+                <span className="flex items-center justify-center w-5 h-5 rounded-full bg-sky-500/20 text-sky-400">
+                  <MessageCircle className="w-3 h-3" />
+                </span>
+                <span className="uppercase tracking-[0.18em] text-white/70">Contattaci</span>
+              </div>
+            </div>
 
-            <motion.h2 
-              initial={{ y: 20, opacity: 0 }}
-              whileInView={{ y: 0, opacity: 1 }}
-              viewport={{ once: true }}
-              transition={{ duration: 0.5, delay: 0.1 }}
-              className="text-foreground mb-8 text-balance"
-            >
+            <h2 className="text-white mt-8 mb-8 text-balance max-w-2xl mx-auto">
               Hai un&apos;Idea di Progetto in Mente?
-            </motion.h2>
+            </h2>
 
-            <motion.div
-              initial={{ y: 20, opacity: 0 }}
-              whileInView={{ y: 0, opacity: 1 }}
-              viewport={{ once: true }}
-              transition={{ duration: 0.5, delay: 0.2 }}
-              whileHover={{ scale: 1.05 }}
-              whileTap={{ scale: 0.95 }}
+            <Link
+              href="mailto:hello@ifastmedia.com"
+              className="group inline-flex items-center gap-2 bg-sky-500 hover:bg-sky-400 text-gray-950 px-8 py-4 rounded-full text-sm font-semibold transition-all duration-200 shadow-[0_8px_32px_rgba(14,165,233,0.35)] hover:shadow-[0_12px_40px_rgba(14,165,233,0.45)]"
             >
-              <Link
-                href="mailto:hello@ifastmedia.com"
-                className="inline-flex items-center gap-2 bg-[#22B8CF] hover:bg-[#1DA3B8] text-white px-8 py-4 rounded-full text-sm font-medium transition-all duration-300 shadow-lg shadow-[#22B8CF]/30 hover:shadow-xl hover:shadow-[#22B8CF]/40"
-              >
-                Inizia Progetto
-                <motion.span
-                  animate={{ x: [0, 4, 0] }}
-                  transition={{ duration: 1.5, repeat: Infinity, ease: "easeInOut" }}
-                >
-                  →
-                </motion.span>
-              </Link>
-            </motion.div>
+              Inizia Progetto
+              <ArrowRight className="w-4 h-4 transition-transform duration-200 group-hover:translate-x-0.5" />
+            </Link>
           </div>
-        </motion.div>
-      </div>
+        </div>
+      </FadeIn>
     </section>
   )
 }
