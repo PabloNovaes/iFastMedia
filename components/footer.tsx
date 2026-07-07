@@ -5,23 +5,25 @@ import { ArrowUpRight, Zap } from "lucide-react"
 import { motion } from "motion/react"
 
 const footerLinks = {
-  services: [
+  menu: [
     { href: "#about", label: "Chi Siamo" },
-    { href: "#projects", label: "Progetti" },
-    { href: "#pricing", label: "Prezzi" },
+    { href: "#process", label: "Come Lavoriamo" },
+    { href: "#services", label: "Servizi" },
+    { href: "#sectors", label: "Settori" },
     { href: "#faq", label: "FAQs" },
     { href: "#contact", label: "Contattaci" },
   ],
-  projects: [
-    { href: "#", label: "GreenLeaf" },
-    { href: "#", label: "Sunrise Resort" },
-    { href: "#", label: "Urban Studio" },
+  services: [
+    { href: "#services", label: "Siti Web" },
+    { href: "#services", label: "Social Media Marketing" },
+    { href: "#services", label: "Google & Meta Ads" },
+    { href: "#services", label: "SEO" },
   ],
   social: [
-    { href: "#", label: "Facebook", highlight: false },
     { href: "#", label: "Instagram", highlight: false },
-    { href: "#", label: "Twitter/X", highlight: true },
+    { href: "#", label: "Facebook", highlight: false },
     { href: "#", label: "LinkedIn", highlight: false },
+    { href: "#", label: "TikTok", highlight: false },
   ],
 }
 
@@ -43,14 +45,14 @@ export function Footer() {
             transition={{ duration: 0.5 }}
           >
             <Link href="/" className="flex items-center gap-0.5 mb-4">
-              <span className="font-bold text-lg tracking-tight text-foreground">i</span>
-              <span className="font-bold text-lg tracking-tight text-foreground">FA</span>
-              <Zap className="w-4 h-4 text-[#22B8CF] fill-[#22B8CF] -mx-0.5" />
-              <span className="font-bold text-lg tracking-tight text-foreground">T</span>
-              <span className="font-bold text-lg tracking-tight text-[#22B8CF] ml-0.5">Media</span>
+              <span className="font-bold text-lg tracking-tight text-foreground">Web</span>
+              <span className="font-bold text-lg tracking-tight text-foreground">Fa</span>
+              <Zap className="w-4 h-4 text-primary fill-primary -mx-0.5" />
+              <span className="font-bold text-lg tracking-tight text-foreground">t</span>
+              <span className="font-bold text-lg tracking-tight text-primary ml-0.5">Agency</span>
             </Link>
             <p className="text-sm text-muted-foreground">
-              Siamo un team di professionisti creativi dedicati ad aiutare le aziende a prosperare nel mercato competitivo di oggi.
+              Web Agency e Social Media Marketing Agency a Milano, specializzata in strategie digitali orientate alla crescita del business.
             </p>
           </motion.div>
 
@@ -60,9 +62,9 @@ export function Footer() {
             viewport={{ once: true }}
             transition={{ duration: 0.5, delay: 0.1 }}
           >
-            <h3 className="font-semibold text-foreground mb-4 tracking-tight">Servizi</h3>
+            <h3 className="font-semibold text-foreground mb-4 tracking-tight">Menu</h3>
             <ul className="space-y-3">
-              {footerLinks.services.map((link) => (
+              {footerLinks.menu.map((link) => (
                 <li key={link.label}>
                   <Link 
                     href={link.href} 
@@ -82,9 +84,9 @@ export function Footer() {
             viewport={{ once: true }}
             transition={{ duration: 0.5, delay: 0.2 }}
           >
-            <h3 className="font-semibold text-foreground mb-4 tracking-tight">Progetti</h3>
+            <h3 className="font-semibold text-foreground mb-4 tracking-tight">Servizi</h3>
             <ul className="space-y-3">
-              {footerLinks.projects.map((link) => (
+              {footerLinks.services.map((link) => (
                 <li key={link.label}>
                   <Link 
                     href={link.href} 
@@ -111,8 +113,8 @@ export function Footer() {
                   <Link 
                     href={link.href} 
                     className={`text-sm transition-colors duration-200 flex items-center gap-1 group ${
-                      link.highlight 
-                        ? "text-[#22B8CF] hover:text-[#1DA3B8]" 
+                      link.highlight
+                        ? "text-primary hover:text-primary/80"
                         : "text-muted-foreground hover:text-foreground"
                     }`}
                   >
@@ -133,10 +135,10 @@ export function Footer() {
           className="flex flex-col md:flex-row items-center justify-between pt-8 border-t border-border"
         >
           <p className="text-sm text-muted-foreground mb-4 md:mb-0">
-            © Template by iFastMedia | <Link href="#" className="underline hover:text-foreground transition-colors">Licenze</Link>
+            © WebFastAgency. Tutti i diritti riservati.
           </p>
           <p className="text-sm text-muted-foreground">
-            Realizzato con Framer
+            Milano, Italia
           </p>
         </motion.div>
       </div>
