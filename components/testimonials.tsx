@@ -1,94 +1,78 @@
-"use client"
+"use client";
 
-import Image from "next/image"
-import { motion } from "motion/react"
-import { Star, Quote } from "lucide-react"
+import { Eyebrow } from "@/components/ui/eyebrow";
+import { Reveal } from "@/components/ui/reveal";
 
 const testimonials = [
   {
-    quote: "In sei mesi abbiamo raddoppiato i lead qualificati dal sito. Il team ha capito il nostro settore fin dal primo incontro e la strategia si è vista nei numeri, non solo nelle slide.",
+    metric: "2x",
+    metricLabel: "lead qualificati in 6 mesi",
+    quote: "Il team ha capito il nostro settore fin dal primo incontro e la strategia si è vista nei numeri, non solo nelle slide.",
     name: "Alessandro Ferri",
     role: "CEO, Studio Legale Ferri & Associati",
-    seed: "Alessandro",
   },
   {
-    quote: "Approccio serio e trasparente. Ogni mese ricevo un report chiaro con risultati reali su Google e Meta Ads, senza tecnicismi inutili. Finalmente un partner e non solo un fornitore.",
+    metric: "Report",
+    metricLabel: "chiari ogni mese, senza tecnicismi",
+    quote: "Approccio serio e trasparente. Ogni mese ricevo risultati reali su Google e Meta Ads. Finalmente un partner e non solo un fornitore.",
     name: "Chiara Bellini",
     role: "Marketing Manager, Bellini Immobiliare",
-    seed: "Chiara",
   },
   {
-    quote: "Il nuovo e-commerce ha triplicato il tasso di conversione rispetto alla piattaforma precedente. Velocità, design e SEO tecnica curati nei minimi dettagli.",
+    metric: "3x",
+    metricLabel: "tasso di conversione dell'e-commerce",
+    quote: "Velocità, design e SEO tecnica curati nei minimi dettagli. Il nuovo shop converte il triplo rispetto alla piattaforma precedente.",
     name: "Davide Conti",
     role: "Founder, Conti Home & Living",
-    seed: "Davide",
   },
-]
+];
+
+const initials = (n: string) => n.split(" ").map((p) => p[0]).join("");
 
 export function Testimonials() {
   return (
-    <section className="w-full px-6 md:px-12 lg:px-20 py-20 md:py-32 border-t border-foreground/10">
-      <div className="max-w-7xl mx-auto">
-        <motion.div
-          initial={{ y: 20, opacity: 0 }}
-          whileInView={{ y: 0, opacity: 1 }}
-          viewport={{ once: true, margin: "-100px" }}
-          transition={{ duration: 0.5 }}
-          className="text-center mb-14"
-        >
-          <div className="inline-flex items-center gap-2 justify-center mb-4">
-            <span className="w-2 h-2 bg-primary rounded-sm shrink-0" />
-            <span className="text-xs font-medium tracking-widest uppercase text-foreground/50">Testimonianze</span>
-          </div>
-
-          <h2 className="text-foreground mt-4 text-3xl md:text-4xl lg:text-[50px] font-bold leading-none tracking-[-1px]">
-            La Fiducia dei Nostri Clienti
+    <section className="w-full px-5 md:px-8 pb-16 md:pb-28">
+      <div className="max-w-6xl mx-auto">
+        <Reveal className="text-center mb-12 md:mb-16">
+          <Eyebrow label="Testimonianze" className="mb-6" />
+          <h2 className="text-ink text-[36px] md:text-5xl lg:text-[56px] leading-[1.02] tracking-[-0.045em]">
+            La fiducia dei nostri <span className="marker-lime">clienti</span>.
           </h2>
-        </motion.div>
+        </Reveal>
 
-        <div className="grid md:grid-cols-3 gap-5">
-          {testimonials.map((t, index) => (
-            <motion.div
+        <div className="grid md:grid-cols-3 gap-3 md:gap-4">
+          {testimonials.map((t, i) => (
+            <Reveal
               key={t.name}
-              initial={{ y: 24, opacity: 0 }}
-              whileInView={{ y: 0, opacity: 1 }}
-              viewport={{ once: true, margin: "-50px" }}
-              transition={{ duration: 0.5, delay: index * 0.1 }}
-              whileHover={{ y: -4 }}
-              className="relative flex flex-col rounded-2xl border border-foreground/8 bg-foreground/[0.02] p-6 md:p-7 hover:border-primary/25 hover:shadow-xl transition-all duration-300"
-            >
-              <Quote className="w-7 h-7 text-primary/20 mb-4" fill="currentColor" />
-
-              <div className="flex items-center gap-0.5 mb-4">
-                {Array.from({ length: 5 }).map((_, i) => (
-                  <Star key={i} className="w-3.5 h-3.5 text-primary fill-primary" />
-                ))}
+              delay={i * 0.08}
+              className={`rounded-[28px] p-6 md:p-8 flex flex-col justify-between min-h-[420px] ${
+                i === 1 ? "bg-forest text-white" : "bg-paper text-ink"
+              }`}>
+              <div>
+                <div className="text-[64px] md:text-[76px] leading-none tracking-[-0.06em]">{t.metric}</div>
+                <div className={`text-sm mt-2 ${i === 1 ? "text-lime" : "text-ink/55"}`}>{t.metricLabel}</div>
               </div>
-
-              <p className="text-foreground/70 text-sm leading-relaxed mb-6 flex-1">
-                &ldquo;{t.quote}&rdquo;
-              </p>
-
-              <div className="flex items-center gap-3 pt-4 border-t border-foreground/8">
-                <div className="w-10 h-10 rounded-full overflow-hidden bg-primary/10 shrink-0">
-                  <Image
-                    src={`https://api.dicebear.com/9.x/notionists/svg?seed=${t.seed}&backgroundColor=b6e3f4,c0aede,d1d4f9`}
-                    alt=""
-                    width={40}
-                    height={40}
-                    className="w-full h-full object-cover"
-                    unoptimized
-                  />
-                </div>
-                <div>
-                  <div className="text-sm font-semibold text-foreground tracking-tight">{t.name}</div>
-                  <div className="text-xs text-foreground/45">{t.role}</div>
+              <div>
+                <p className={`text-[17px] leading-snug tracking-[-0.015em] mb-7 ${i === 1 ? "text-white/85" : "text-ink/80"}`}>
+                  &ldquo;{t.quote}&rdquo;
+                </p>
+                <div className={`flex items-center gap-3 pt-5 border-t ${i === 1 ? "border-white/12" : "border-ink/10"}`}>
+                  <span
+                    className={`grid place-items-center w-10 h-10 rounded-full text-xs font-medium ${
+                      i === 1 ? "bg-lime text-ink" : "bg-ink text-lime"
+                    }`}>
+                    {initials(t.name)}
+                  </span>
+                  <div>
+                    <div className="text-sm font-medium">{t.name}</div>
+                    <div className={`text-xs ${i === 1 ? "text-white/50" : "text-ink/50"}`}>{t.role}</div>
+                  </div>
                 </div>
               </div>
-            </motion.div>
+            </Reveal>
           ))}
         </div>
       </div>
     </section>
-  )
+  );
 }

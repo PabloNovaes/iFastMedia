@@ -1,119 +1,91 @@
 "use client";
 
-import { ArrowUpRight, Star } from "lucide-react";
+import { DashboardMock, LeadCard, RankCard } from "@/components/mockups";
+import { PillLink } from "@/components/ui/pill-link";
 import { motion } from "motion/react";
-import Image from "next/image";
-import Link from "next/link";
-import { Header } from "./header";
 
-const heroTags = ["Analisi", "Strategia", "Sviluppo"];
-const avatarSeeds = ["Giulia", "Marco", "Elena", "Luca"];
+const fade = (delay: number) => ({
+  initial: { y: 22, opacity: 0 },
+  animate: { y: 0, opacity: 1 },
+  transition: { duration: 0.7, delay, ease: [0.22, 1, 0.36, 1] as const },
+});
 
 export function Hero() {
   return (
-    <section className="relative w-full p-3 sm:p-6">
+    <section id="hero" className="relative w-full overflow-hidden pt-28 md:pt-40">
+      <div className="absolute inset-x-0 top-0 h-[640px] grid-dots [mask-image:radial-gradient(ellipse_70%_60%_at_50%_30%,black,transparent)]" />
+
+      <div className="relative px-5 md:px-8 text-left md:text-center flex flex-col items-start md:items-stretch">
+        <motion.a
+          {...fade(0)}
+          href="#services"
+          className="inline-flex self-start md:self-center items-center gap-2.5 rounded-full border border-line bg-white pl-1.5 pr-4 py-1.5 text-[13px] hover:border-ink/25 transition-colors">
+          <span className="rounded-full bg-ink text-lime text-[10px] font-medium tracking-wider px-2.5 py-1">
+            MILANO
+          </span>
+          <span className="whitespace-nowrap">
+            Web Agency<span className="max-sm:hidden"> e Social Media Marketing Agency</span>
+          </span>
+        </motion.a>
+
+        <motion.h1
+          {...fade(0.08)}
+          className="mx-0 md:mx-auto mt-6 md:mt-7 max-w-4xl text-ink text-[34px] min-[400px]:text-[38px] leading-[1.02] sm:text-[60px] lg:text-[78px] tracking-[-0.045em]">
+          Strategie digitali di nuova generazione per{" "}
+          <span className="marker-lime">aziende in crescita</span>.
+        </motion.h1>
+
+        <motion.p
+          {...fade(0.16)}
+          className="md:mx-auto mt-5 md:mt-6 max-w-xl text-base md:text-lg leading-relaxed text-ink/60 text-pretty">
+          Realizziamo siti web professionali, e-commerce e campagne pubblicitarie per aumentare visibilità, lead e
+          vendite.
+        </motion.p>
+
+        <motion.div {...fade(0.24)} className="mt-7 md:mt-9 w-full flex flex-col sm:flex-row sm:flex-wrap items-stretch sm:items-center sm:justify-center gap-2.5 sm:gap-3">
+          <PillLink href="#services" className="max-sm:w-full max-sm:justify-center">Guarda i Servizi</PillLink>
+          <PillLink href="#contact" variant="light" className="max-sm:w-full max-sm:justify-center">
+            Contattaci
+          </PillLink>
+        </motion.div>
+
+        <motion.div
+          {...fade(0.32)}
+          className="hidden sm:flex mt-7 md:mt-8 items-center justify-center gap-3 sm:gap-5 text-[10px] sm:text-[11px] font-medium uppercase tracking-[0.16em] text-ink/45">
+          {["Analisi", "Strategia", "Sviluppo"].map((s) => (
+            <span key={s}>+ {s}</span>
+          ))}
+        </motion.div>
+      </div>
+
+      {/* Product stage */}
       <motion.div
-        initial={{ opacity: 0, y: 20 }}
-        animate={{ opacity: 1, y: 0 }}
-        transition={{ duration: 0.6 }}
-        className="bg-noise relative max-w-7xl flex-1 mx-auto rounded-3xl sm:rounded-4xl overflow-hidden ring-1 ring-white/10 shadow-2xl shadow-black/40 min-h-[480px] sm:min-h-[560px] md:min-h-[640px] flex flex-col justify-between p-5 sm:p-6 md:p-10 md:pt-28">
-        <div className="hidden md:block">
-          <Header />
+        initial={{ y: 60, opacity: 0 }}
+        animate={{ y: 0, opacity: 1 }}
+        transition={{ duration: 0.9, delay: 0.4, ease: [0.22, 1, 0.36, 1] }}
+        className="relative mx-auto mt-12 md:mt-20 max-w-6xl px-3 md:px-8">
+        <div className="relative mx-auto max-w-[700px] max-md:h-[330px] max-md:overflow-hidden max-md:[mask-image:linear-gradient(to_bottom,black_72%,transparent)] rounded-[26px] md:rounded-[34px] bg-ink p-2 md:p-2.5 shadow-[0_40px_80px_-30px_rgba(14,20,17,0.5)]">
+          <DashboardMock />
+        </div>
+        <div className="md:hidden absolute right-5 bottom-3 scale-[0.88] origin-bottom-right">
+          <LeadCard />
         </div>
 
-        <div className="absolute inset-0">
-          <Image
-            src="https://images.unsplash.com/photo-1519085360753-af0119f7cbe7?w=1600&h=1200&fit=crop"
-            alt=""
-            fill
-            priority
-            className="object-cover grayscale contrast-125 brightness-75"
-          />
-          <div className="absolute inset-0 bg-black/25 mix-blend-multiply" />
-          <div className="absolute inset-0 bg-gradient-to-t from-black via-black/50 to-black/20" />
-          <div className="absolute inset-0 bg-[radial-gradient(ellipse_at_top_right,transparent_0%,black_75%)] opacity-60" />
-        </div>
-
-        <div className="relative flex items-center justify-between">
-          <div className="inline-flex items-center gap-2 rounded-full border border-white/15 bg-white/5 backdrop-blur-sm px-3 py-1.5">
-            <span className="w-1.5 h-1.5 bg-primary rounded-full shrink-0 animate-pulse" />
-            <span className="text-xs font-medium tracking-widest uppercase text-white/80">
-              Web Agency &amp; Social Media Marketing
-            </span>
-          </div>
-        </div>
-
-        <div className="relative">
-          <motion.h1
-            initial={{ y: 20, opacity: 0 }}
-            animate={{ y: 0, opacity: 1 }}
-            transition={{ duration: 0.6, delay: 0.1 }}
-            className="text-white text-[32px] leading-[1.1] tracking-[-1px] sm:text-[40px] sm:leading-[1.05] sm:tracking-[-1.5px] md:text-[64px] lg:text-[72px] font-bold max-w-3xl">
-            Trasformiamo la Presenza Online dei Brand a Milano.
-          </motion.h1>
-        </div>
-
-        <div className="relative flex flex-col md:flex-row md:items-end justify-between gap-8">
-          <div className="flex flex-col gap-4">
-            <div className="flex flex-wrap gap-x-6 gap-y-2">
-              {heroTags.map((tag) => (
-                <span
-                  key={tag}
-                  className="text-xs font-medium tracking-wide text-white/50">
-                  + {tag}
-                </span>
-              ))}
-            </div>
-
-            <div className="hidden sm:flex items-center gap-3">
-              <div className="flex -space-x-2.5">
-                {avatarSeeds.map((seed) => (
-                  <div
-                    key={seed}
-                    className="w-7 h-7 rounded-full ring-2 ring-black overflow-hidden bg-white/10">
-                    <Image
-                      src={`https://api.dicebear.com/9.x/notionists/svg?seed=${seed}&backgroundColor=b6e3f4,c0aede,d1d4f9`}
-                      alt=""
-                      width={28}
-                      height={28}
-                      className="w-full h-full object-cover"
-                      unoptimized
-                    />
-                  </div>
-                ))}
-              </div>
-              <div className="flex flex-col">
-                <div className="flex items-center gap-0.5">
-                  {Array.from({ length: 5 }).map((_, i) => (
-                    <Star key={i} className="w-3 h-3 text-primary fill-primary" />
-                  ))}
-                </div>
-                <span className="text-[11px] text-white/50 font-medium">50+ brand seguiti con successo</span>
-              </div>
-            </div>
-          </div>
-
-          <div className="flex flex-col items-start md:items-end gap-5 w-full sm:max-w-sm">
-            <p className="text-sm text-white/60 leading-relaxed md:text-right">
-              Siti Web, Social Media, Google &amp; Meta Ads e SEO per PMI,
-              professionisti e startup.
-            </p>
-            <div className="flex flex-col sm:flex-row items-stretch sm:items-center gap-3 w-full sm:w-auto">
-              <Link
-                href="#contact"
-                className="inline-flex items-center justify-center gap-1.5 bg-primary hover:bg-primary/90 text-white px-5 py-3 rounded-full text-sm font-semibold whitespace-nowrap shadow-lg shadow-primary/30 hover:shadow-xl hover:shadow-primary/40 transition-all duration-300 hover:-translate-y-0.5">
-                Richiedi Consulenza
-                <ArrowUpRight className="w-4 h-4" />
-              </Link>
-              <Link
-                href="#services"
-                className="inline-flex items-center justify-center gap-1.5 bg-white hover:bg-white/90 text-gray-950 px-5 py-3 rounded-full text-sm font-semibold whitespace-nowrap transition-all duration-300 hover:-translate-y-0.5">
-                Scopri i Servizi
-                <ArrowUpRight className="w-4 h-4" />
-              </Link>
-            </div>
-          </div>
-        </div>
+        <motion.div
+          initial={{ x: -30, opacity: 0 }}
+          animate={{ x: 0, opacity: 1 }}
+          transition={{ duration: 0.8, delay: 0.8 }}
+          className="hidden xl:block absolute -left-10 top-28">
+          <RankCard />
+        </motion.div>
+        <motion.div
+          initial={{ x: 30, opacity: 0 }}
+          animate={{ x: 0, opacity: 1 }}
+          transition={{ duration: 0.8, delay: 0.95 }}
+          className="hidden xl:block absolute -right-10 top-56">
+          <LeadCard />
+        </motion.div>
+        <p className="mt-4 text-center text-[11px] text-ink/35">Interfaccia dimostrativa, dati di esempio.</p>
       </motion.div>
     </section>
   );

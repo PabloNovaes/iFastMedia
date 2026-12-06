@@ -1,35 +1,19 @@
-import { About } from "@/components/about";
-import { ContactCTA } from "@/components/contact-cta";
-import { FAQ } from "@/components/faq";
-import { Footer } from "@/components/footer";
-import { Gallery } from "@/components/gallery";
 import { Header } from "@/components/header";
-import { Hero } from "@/components/hero";
-import { PlatformStrip } from "@/components/platform-strip";
-import { Process } from "@/components/process";
-import { Projects } from "@/components/projects";
-import { Services } from "@/components/services";
-import { Stats } from "@/components/stats";
-import { Testimonials } from "@/components/testimonials";
+import { About, Contact, Faq, Hero, Process, Sectors, Services, Stats, Testimonials } from "@/components/modelo-a/sections";
 
 export default function Home() {
   return (
-    <main className="min-h-screen bg-background">
-      <div className="md:hidden">
-        <Header variant="static" />
-      </div>
+    <main className="min-h-screen bg-white text-ink">
+      <Header />
       <Hero />
-      <PlatformStrip />
       <About />
-      <Gallery />
+      <Services />
       <Stats />
       <Process />
-      <Services />
-      <Projects />
+      <Sectors />
       <Testimonials />
-      <FAQ />
-      <ContactCTA />
-      <Footer />
+      <Faq />
+      <Contact />
     </main>
   );
 }

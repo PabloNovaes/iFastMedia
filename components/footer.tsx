@@ -1,147 +1,75 @@
-"use client"
+import { Call02Icon, Clock01Icon, Location01Icon, Mail01Icon } from "@hugeicons/core-free-icons";
+import { HugeiconsIcon } from "@hugeicons/react";
+import Link from "next/link";
 
-import Link from "next/link"
-import { ArrowUpRight, Zap } from "lucide-react"
-import { motion } from "motion/react"
+const menu = [
+  { href: "#about", label: "Chi Siamo" },
+  { href: "#process", label: "Come Lavoriamo" },
+  { href: "#services", label: "Servizi" },
+  { href: "#sectors", label: "Settori" },
+  { href: "#faq", label: "FAQ" },
+  { href: "#contact", label: "Contattaci" },
+];
+const social = ["Instagram", "Facebook", "LinkedIn", "TikTok"];
 
-const footerLinks = {
-  menu: [
-    { href: "#about", label: "Chi Siamo" },
-    { href: "#process", label: "Come Lavoriamo" },
-    { href: "#services", label: "Servizi" },
-    { href: "#sectors", label: "Settori" },
-    { href: "#faq", label: "FAQs" },
-    { href: "#contact", label: "Contattaci" },
-  ],
-  services: [
-    { href: "#services", label: "Siti Web" },
-    { href: "#services", label: "Social Media Marketing" },
-    { href: "#services", label: "Google & Meta Ads" },
-    { href: "#services", label: "SEO" },
-  ],
-  social: [
-    { href: "#", label: "Instagram", highlight: false },
-    { href: "#", label: "Facebook", highlight: false },
-    { href: "#", label: "LinkedIn", highlight: false },
-    { href: "#", label: "TikTok", highlight: false },
-  ],
-}
+const contactInfo = [
+  { icon: Call02Icon, label: "Telefono", value: "+39 02 5555 0134" },
+  { icon: Mail01Icon, label: "Email", value: "hello@webfastagency.it" },
+  { icon: Location01Icon, label: "Indirizzo", value: "Via Milano 20, 20100 Milano" },
+  { icon: Clock01Icon, label: "Orari", value: "Lun-Ven: 9.00 - 18.30" },
+];
 
 export function Footer() {
   return (
-    <motion.footer 
-      initial={{ opacity: 0 }}
-      whileInView={{ opacity: 1 }}
-      viewport={{ once: true, margin: "-50px" }}
-      transition={{ duration: 0.6 }}
-      className="w-full px-6 md:px-12 lg:px-20 py-12 border-t border-border"
-    >
-      <div className="max-w-7xl mx-auto">
-        <div className="grid grid-cols-1 md:grid-cols-4 gap-8 mb-12">
-          <motion.div
-            initial={{ y: 20, opacity: 0 }}
-            whileInView={{ y: 0, opacity: 1 }}
-            viewport={{ once: true }}
-            transition={{ duration: 0.5 }}
-          >
-            <Link href="/" className="flex items-center gap-0.5 mb-4">
-              <span className="font-bold text-lg tracking-tight text-foreground">Web</span>
-              <span className="font-bold text-lg tracking-tight text-foreground">Fa</span>
-              <Zap className="w-4 h-4 text-primary fill-primary -mx-0.5" />
-              <span className="font-bold text-lg tracking-tight text-foreground">t</span>
-              <span className="font-bold text-lg tracking-tight text-primary ml-0.5">Agency</span>
-            </Link>
-            <p className="text-sm text-muted-foreground">
-              Web Agency e Social Media Marketing Agency a Milano, specializzata in strategie digitali orientate alla crescita del business.
-            </p>
-          </motion.div>
-
-          <motion.div
-            initial={{ y: 20, opacity: 0 }}
-            whileInView={{ y: 0, opacity: 1 }}
-            viewport={{ once: true }}
-            transition={{ duration: 0.5, delay: 0.1 }}
-          >
-            <h3 className="font-semibold text-foreground mb-4 tracking-tight">Menu</h3>
+    <footer className="w-full px-3 md:px-6 pb-3 md:pb-6">
+      <div className="max-w-[1240px] mx-auto rounded-[32px] md:rounded-[44px] bg-ink text-white px-5 md:px-12 lg:px-16 pt-14 md:pt-20 pb-8 overflow-hidden">
+        <div className="grid md:grid-cols-[1.3fr_1fr] gap-12 mb-14">
+          <p className="text-2xl md:text-[34px] leading-[1.1] tracking-[-0.04em] max-w-md">
+            La prossima grande novità per il tuo brand <span className="text-lime">inizia qui</span>.
+          </p>
+          <div className="grid grid-cols-2 gap-8">
             <ul className="space-y-3">
-              {footerLinks.menu.map((link) => (
-                <li key={link.label}>
-                  <Link 
-                    href={link.href} 
-                    className="text-sm text-muted-foreground hover:text-foreground transition-colors duration-200 flex items-center gap-1 group"
-                  >
-                    {link.label}
-                    <ArrowUpRight className="w-3 h-3 opacity-0 group-hover:opacity-100 transition-opacity" />
+              {menu.map((l) => (
+                <li key={l.label}>
+                  <Link href={l.href} className="text-[15px] text-white/65 hover:text-lime transition-colors">
+                    {l.label}
                   </Link>
                 </li>
               ))}
             </ul>
-          </motion.div>
-
-          <motion.div
-            initial={{ y: 20, opacity: 0 }}
-            whileInView={{ y: 0, opacity: 1 }}
-            viewport={{ once: true }}
-            transition={{ duration: 0.5, delay: 0.2 }}
-          >
-            <h3 className="font-semibold text-foreground mb-4 tracking-tight">Servizi</h3>
             <ul className="space-y-3">
-              {footerLinks.services.map((link) => (
-                <li key={link.label}>
-                  <Link 
-                    href={link.href} 
-                    className="text-sm text-muted-foreground hover:text-foreground transition-colors duration-200 flex items-center gap-1 group"
-                  >
-                    {link.label}
-                    <ArrowUpRight className="w-3 h-3 opacity-0 group-hover:opacity-100 transition-opacity" />
+              {social.map((l) => (
+                <li key={l}>
+                  <Link href="#" className="text-[15px] text-white/65 hover:text-lime transition-colors">
+                    {l}
                   </Link>
                 </li>
               ))}
             </ul>
-          </motion.div>
-
-          <motion.div
-            initial={{ y: 20, opacity: 0 }}
-            whileInView={{ y: 0, opacity: 1 }}
-            viewport={{ once: true }}
-            transition={{ duration: 0.5, delay: 0.3 }}
-          >
-            <h3 className="font-semibold text-foreground mb-4 tracking-tight">Social</h3>
-            <ul className="space-y-3">
-              {footerLinks.social.map((link) => (
-                <li key={link.label}>
-                  <Link 
-                    href={link.href} 
-                    className={`text-sm transition-colors duration-200 flex items-center gap-1 group ${
-                      link.highlight
-                        ? "text-primary hover:text-primary/80"
-                        : "text-muted-foreground hover:text-foreground"
-                    }`}
-                  >
-                    {link.label}
-                    <ArrowUpRight className="w-3 h-3 opacity-0 group-hover:opacity-100 transition-opacity" />
-                  </Link>
-                </li>
-              ))}
-            </ul>
-          </motion.div>
+          </div>
         </div>
 
-        <motion.div 
-          initial={{ opacity: 0 }}
-          whileInView={{ opacity: 1 }}
-          viewport={{ once: true }}
-          transition={{ duration: 0.5, delay: 0.4 }}
-          className="flex flex-col md:flex-row items-center justify-between pt-8 border-t border-border"
-        >
-          <p className="text-sm text-muted-foreground mb-4 md:mb-0">
-            © WebFastAgency. Tutti i diritti riservati.
-          </p>
-          <p className="text-sm text-muted-foreground">
-            Milano, Italia
-          </p>
-        </motion.div>
+        <div className="grid grid-cols-2 md:grid-cols-4 gap-6 py-8 border-t border-white/10">
+          {contactInfo.map((c) => (
+            <div key={c.label}>
+              <div className="flex items-center gap-1.5 text-lime mb-2">
+                <HugeiconsIcon icon={c.icon} className="w-3.5 h-3.5" />
+                <span className="text-[11px] font-medium uppercase tracking-[0.12em]">{c.label}</span>
+              </div>
+              <p className="text-sm text-white/70 leading-snug">{c.value}</p>
+            </div>
+          ))}
+        </div>
+
+        <div aria-hidden className="select-none text-[24vw] md:text-[300px] leading-[0.8] tracking-[-0.06em] text-white/[0.06] -mx-2 mt-4 whitespace-nowrap">
+          WebFast
+        </div>
+
+        <div className="flex flex-col sm:flex-row items-center justify-between gap-3 pt-6 border-t border-white/10 text-sm text-white/40">
+          <p>© WebFastAgency. Tutti i diritti riservati.</p>
+          <p>Milano, Italia</p>
+        </div>
       </div>
-    </motion.footer>
-  )
+    </footer>
+  );
 }

@@ -1,65 +1,37 @@
-"use client"
+"use client";
 
-import { motion } from "motion/react"
+import { Eyebrow } from "@/components/ui/eyebrow";
+import { Reveal } from "@/components/ui/reveal";
 
 const stats = [
-  {
-    value: "100%",
-    label: "Consulenza Gratuita",
-    description: "Analizziamo il tuo business senza impegno prima di proporre una strategia."
-  },
-  {
-    value: "4",
-    label: "Servizi Integrati",
-    description: "Siti web, social media, advertising e SEO in un'unica strategia."
-  },
-  {
-    value: "8+",
-    label: "Settori Serviti",
-    description: "Dagli studi professionali all'e-commerce, ogni settore ha la sua strategia."
-  },
-  {
-    value: "360°",
-    label: "Approccio Data-Driven",
-    description: "Ogni decisione è supportata da analisi e monitoraggio costante dei risultati."
-  },
-]
+  { value: "100%", label: "Strategie Personalizzate", description: "Ogni progetto nasce da un'attenta analisi del mercato e dei competitor." },
+  { value: "Data-Driven", label: "Focus sui Risultati", description: "Lavoriamo per trasformare gli investimenti in risultati misurabili." },
+  { value: "Continuous", label: "Supporto Continuo", description: "Accompagniamo il tuo business in ogni fase della crescita." },
+  { value: "Milano", label: "Presenza Locale", description: "Esperti in SEO Locale e posizionamento strategico sul territorio." },
+];
 
 export function Stats() {
   return (
-    <section className="w-full px-6 md:px-12 lg:px-20 py-20 md:py-32 border-t border-foreground/10">
-      <div className="max-w-7xl mx-auto">
-        <motion.div
-          initial={{ y: 20, opacity: 0 }}
-          whileInView={{ y: 0, opacity: 1 }}
-          viewport={{ once: true, margin: "-100px" }}
-          transition={{ duration: 0.5 }}
-          className="inline-flex items-center gap-2 mb-10"
-        >
-          <span className="w-2 h-2 bg-primary rounded-sm shrink-0" />
-          <span className="text-xs font-medium tracking-widest uppercase text-foreground/50">I Numeri</span>
-        </motion.div>
-
-        <div className="grid grid-cols-2 md:grid-cols-4 gap-8 md:gap-6">
-          {stats.map((stat, index) => (
-            <motion.div
-              key={stat.label}
-              initial={{ y: 20, opacity: 0 }}
-              whileInView={{ y: 0, opacity: 1 }}
-              viewport={{ once: true, margin: "-50px" }}
-              transition={{ duration: 0.5, delay: index * 0.08 }}
-              whileHover={{ y: -3 }}
-              className="group"
-            >
-              <div className="text-4xl md:text-5xl font-bold text-gradient tracking-tight mb-3">{stat.value}</div>
-              <div className="border-t border-dashed border-foreground/20 group-hover:border-primary/40 pt-3 transition-colors duration-300">
-                <div className="text-sm font-semibold text-foreground mb-1.5">{stat.label}</div>
-                <p className="text-xs text-foreground/45 leading-relaxed">{stat.description}</p>
+    <section className="w-full px-5 md:px-8 pb-16 md:pb-28">
+      <div className="max-w-6xl mx-auto">
+        <Eyebrow label="I nostri numeri" className="mb-8" />
+        <div className="grid grid-cols-1 sm:grid-cols-2 lg:grid-cols-4 gap-3 md:gap-4">
+          {stats.map((s, i) => (
+            <Reveal
+              key={s.label}
+              delay={i * 0.07}
+              className={`rounded-[28px] p-6 md:p-7 min-h-[200px] md:min-h-[260px] flex flex-col justify-between ${
+                i === 1 ? "bg-forest text-white" : "bg-paper text-ink"
+              }`}>
+              <div className="text-[34px] md:text-[40px] leading-none tracking-[-0.05em]">{s.value}</div>
+              <div>
+                <div className={`text-[15px] font-medium mb-1.5 ${i === 1 ? "text-lime" : "text-ink"}`}>{s.label}</div>
+                <p className={`text-sm leading-relaxed ${i === 1 ? "text-white/60" : "text-ink/55"}`}>{s.description}</p>
               </div>
-            </motion.div>
+            </Reveal>
           ))}
         </div>
       </div>
     </section>
-  )
+  );
 }

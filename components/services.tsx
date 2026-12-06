@@ -1,149 +1,145 @@
-"use client"
+"use client";
 
-import { useState } from "react"
-import Link from "next/link"
-import { Globe, Share2, Megaphone, Search, ArrowUpRight } from "lucide-react"
-import { motion, AnimatePresence } from "motion/react"
-import { SiteMockup, SocialMockup, AdsMockup, SearchMockup } from "@/components/device-mockups"
+import { ServiceVisual } from "@/components/mockups";
+import { Eyebrow } from "@/components/ui/eyebrow";
+import { PillLink } from "@/components/ui/pill-link";
+import { Reveal } from "@/components/ui/reveal";
+import { AnimatePresence, motion } from "motion/react";
+import { useState } from "react";
 
 const services = [
   {
-    icon: Globe,
     title: "Siti Web Professionali",
-    description: "Progettiamo e sviluppiamo siti aziendali, e-commerce, landing page e portali moderni, veloci e ottimizzati per i motori di ricerca.",
-    Mockup: SiteMockup,
+    description: "Il tuo sito è la tua stretta di mano digitale: la prima cosa che le persone notano di te online. Lo rendiamo solido, amichevole e indimenticabile.",
+    tags: ["UI/UX Design", "Siti su Misura", "E-commerce", "CMS", "Manutenzione", "Ottimizzazione"],
   },
   {
-    icon: Share2,
     title: "Social Media Marketing",
-    description: "Gestiamo Instagram, Facebook, LinkedIn e TikTok con content creation, piano editoriale e community management su misura per il tuo brand.",
-    Mockup: SocialMockup,
+    description: "Internet è un posto rumoroso. Con noi non ti limiti a distinguerti: brilli. Ti aiutiamo a essere dove sono i tuoi clienti, che sia Instagram o Google.",
+    tags: ["Content Creation", "Piano Editoriale", "Community Mgmt", "Influencer"],
   },
   {
-    icon: Megaphone,
     title: "Google Ads e Meta Ads",
     description: "Creiamo campagne Search, Display, YouTube, Facebook e Instagram Ads, monitorate costantemente per massimizzare il ritorno sull'investimento.",
-    Mockup: AdsMockup,
+    tags: ["Google Ads", "Meta Ads", "Reportistica", "Ottimizzazione ROI"],
   },
   {
-    icon: Search,
     title: "SEO e Posizionamento",
     description: "Miglioriamo il posizionamento del tuo sito con SEO tecnica, on-page, locale e link building per aumentare il traffico organico.",
-    Mockup: SearchMockup,
-  }
-]
+    tags: ["SEO Tecnica", "SEO Locale", "Link Building", "Analisi Dati"],
+  },
+];
 
 export function Services() {
-  const [active, setActive] = useState(0)
-  const ActiveMockup = services[active].Mockup
+  const [active, setActive] = useState(0);
+  const s = services[active];
 
   return (
-    <section id="services" className="w-full px-6 md:px-12 lg:px-20 py-16 md:py-24 bg-neutral-950 text-white">
-      <div className="max-w-7xl mx-auto">
-        <motion.div
-          initial={{ y: 20, opacity: 0 }}
-          whileInView={{ y: 0, opacity: 1 }}
-          viewport={{ once: true, margin: "-100px" }}
-          transition={{ duration: 0.5 }}
-          className="text-center mb-14"
-        >
-          <div className="inline-flex items-center gap-2 justify-center mb-4">
-            <span className="w-2 h-2 bg-primary rounded-sm shrink-0" />
-            <span className="text-xs font-medium tracking-widest uppercase text-white/50">I Nostri Servizi</span>
+    <section id="services" className="w-full px-3 md:px-6 pb-4">
+      <div className="max-w-[1240px] mx-auto rounded-[32px] md:rounded-[44px] bg-forest text-white px-5 md:px-12 lg:px-16 py-16 md:py-24 overflow-hidden relative">
+        <div className="pointer-events-none absolute -top-40 -right-40 w-[520px] h-[520px] rounded-full bg-lime/10 blur-3xl" />
+
+        <Reveal className="relative grid lg:grid-cols-[1fr_380px] gap-8 lg:items-end mb-12 md:mb-16">
+          <div>
+            <Eyebrow label="Servizi" variant="dark" className="mb-6" />
+            <h2 className="text-[38px] md:text-5xl lg:text-[60px] leading-[1] tracking-[-0.045em]">
+              I nostri servizi. <span className="text-lime">Quattro leve, un unico obiettivo.</span>
+            </h2>
           </div>
-
-          <h2 className="text-white mt-4 mb-6 text-3xl md:text-4xl lg:text-[50px] font-bold leading-none tracking-[-1px]">
-            Più Traffico, Più Contatti, Più Clienti
-          </h2>
-
-          <p className="text-white/50 text-base md:text-lg max-w-xl mx-auto">
-            Realizziamo siti web professionali, e-commerce, campagne pubblicitarie online e strategie social che aumentano visibilità, lead e vendite.
+          <p className="text-white/60 text-base leading-relaxed">
+            Creiamo esperienze digitali ad alte performance attraverso design strategico, ottimizzazione SEO e campagne mirate.
           </p>
-        </motion.div>
+        </Reveal>
 
-        <div className="grid md:grid-cols-2 gap-10 lg:gap-16 items-center">
-          <div className="border-t border-white/10">
-            {services.map((service, index) => {
-              const isActive = index === active
-              return (
-                <motion.button
-                  key={service.title}
-                  onClick={() => setActive(index)}
-                  initial={{ opacity: 0 }}
-                  whileInView={{ opacity: 1 }}
-                  viewport={{ once: true, margin: "-50px" }}
-                  transition={{ duration: 0.4, delay: index * 0.06 }}
-                  className={`group w-full text-left flex gap-4 py-6 px-3 border-b border-white/10 transition-all duration-300 ${
-                    isActive ? "bg-white/5" : "hover:bg-white/[0.03]"
-                  }`}
-                >
-                  <span className={`text-xs font-medium pt-1 w-6 shrink-0 transition-colors ${isActive ? "text-primary" : "text-white/35"}`}>
-                    0{index + 1}
-                  </span>
-                  <div className={`shrink-0 w-10 h-10 rounded-xl flex items-center justify-center transition-colors duration-300 ${
-                    isActive ? "bg-primary" : "bg-white/10"
-                  }`}>
-                    <service.icon className={`w-4 h-4 transition-colors duration-300 ${isActive ? "text-white" : "text-white/70"}`} />
-                  </div>
-                  <div className="flex-1">
-                    <h3 className={`text-lg font-semibold mb-1.5 tracking-tight flex items-center gap-1.5 transition-colors ${
-                      isActive ? "text-white" : "text-white/70"
-                    }`}>
-                      {service.title}
-                      <ArrowUpRight className={`w-4 h-4 text-primary transition-opacity duration-300 ${isActive ? "opacity-100" : "opacity-0 group-hover:opacity-60"}`} />
-                    </h3>
-                    <AnimatePresence>
-                      {isActive && (
-                        <motion.p
-                          initial={{ height: 0, opacity: 0 }}
-                          animate={{ height: "auto", opacity: 1 }}
-                          exit={{ height: 0, opacity: 0 }}
-                          transition={{ duration: 0.3 }}
-                          className="text-white/50 text-sm overflow-hidden"
-                        >
-                          {service.description}
-                        </motion.p>
-                      )}
-                    </AnimatePresence>
-                  </div>
-                </motion.button>
-              )
-            })}
-          </div>
+        <div className="relative grid grid-cols-[minmax(0,1fr)] lg:grid-cols-[1fr_1.15fr] gap-8 lg:gap-14 items-start">
+          <div className="min-w-0">
+            <div className="lg:hidden flex flex-col gap-4">
+              {services.map((sv, i) => (
+                <Reveal key={sv.title}>
+                  <article className="rounded-[28px] border border-white/10 bg-forest-2/70 p-5">
+                    <div className="flex items-center justify-between mb-5">
+                      <span className="text-xs tabular-nums text-lime">0{i + 1}</span>
+                      <span className="h-px flex-1 mx-4 bg-white/10" />
+                      <span className="text-[11px] uppercase tracking-[0.14em] text-white/40">Servizio</span>
+                    </div>
+                    <h3 className="text-[28px] leading-[1.05] tracking-[-0.04em]">{sv.title}</h3>
+                    <p className="mt-3 text-[15px] text-white/65 leading-relaxed">{sv.description}</p>
+                    <div className="flex flex-wrap gap-1.5 mt-4">
+                      {sv.tags.map((t) => (
+                        <span key={t} className="rounded-full border border-white/15 bg-white/5 px-3 py-1.5 text-xs text-white/80">
+                          {t}
+                        </span>
+                      ))}
+                    </div>
+                    <div className="mt-5 rounded-2xl bg-forest p-2">
+                      <ServiceVisual index={i} />
+                    </div>
+                  </article>
+                </Reveal>
+              ))}
+            </div>
 
-          <div className="relative order-first md:order-last mb-2 md:mb-0">
-            <div className="absolute -inset-8 bg-primary/10 blur-3xl rounded-full" />
+            <div role="tablist" aria-label="Servizi" className="hidden lg:flex flex-col">
+              {services.map((sv, i) => {
+                const on = i === active;
+                return (
+                  <div key={sv.title} className="border-t border-white/12 last:border-b">
+                  <button
+                    role="tab"
+                    aria-selected={on}
+                    onClick={() => setActive(i)}
+                    className="group flex w-full items-center gap-4 text-left py-4 md:py-5 transition-colors">
+                    <span className={`text-xs tabular-nums ${on ? "text-lime" : "text-white/35"}`}>0{i + 1}</span>
+                    <span
+                      className={`text-2xl md:text-[32px] tracking-[-0.04em] transition-colors ${
+                        on ? "text-white" : "text-white/40 group-hover:text-white/70"
+                      }`}>
+                      {sv.title}
+                    </span>
+                  </button>
+                  </div>
+                );
+              })}
+            </div>
+
             <AnimatePresence mode="wait">
               <motion.div
                 key={active}
-                initial={{ opacity: 0, y: 12, scale: 0.98 }}
-                animate={{ opacity: 1, y: 0, scale: 1 }}
-                exit={{ opacity: 0, y: -12, scale: 0.98 }}
-                transition={{ duration: 0.35 }}
-                className="relative max-w-[220px] md:max-w-sm mx-auto"
-              >
-                <ActiveMockup className="shadow-2xl shadow-black/50" />
+                initial={{ opacity: 0, y: 8 }}
+                animate={{ opacity: 1, y: 0 }}
+                exit={{ opacity: 0, y: -8 }}
+                transition={{ duration: 0.25 }}
+                className="mt-8 hidden lg:block">
+                <p className="text-white/65 leading-relaxed max-w-md">{s.description}</p>
+                <div className="flex flex-wrap gap-2 mt-6">
+                  {s.tags.map((t) => (
+                    <span key={t} className="rounded-full border border-white/15 bg-white/5 px-3.5 py-1.5 text-xs text-white/80">
+                      {t}
+                    </span>
+                  ))}
+                </div>
               </motion.div>
             </AnimatePresence>
-          </div>
-        </div>
 
-        <motion.div
-          initial={{ y: 20, opacity: 0 }}
-          whileInView={{ y: 0, opacity: 1 }}
-          viewport={{ once: true }}
-          transition={{ duration: 0.4, delay: 0.2 }}
-          className="flex justify-center mt-12"
-        >
-          <Link
-            href="#contact"
-            className="inline-flex items-center gap-2 bg-primary hover:bg-primary/90 text-white px-6 py-3.5 rounded-full text-sm font-semibold transition-all duration-300 hover:shadow-lg hover:shadow-primary/25"
-          >
-            Richiedi una Consulenza Gratuita
-            <ArrowUpRight className="w-4 h-4" />
-          </Link>
-        </motion.div>
+            <PillLink href="#contact" variant="lime" className="mt-7 lg:mt-9">
+              Richiedi una consulenza
+            </PillLink>
+          </div>
+
+          <div className="hidden lg:flex rounded-[28px] bg-forest-2 p-3 md:p-5 lg:self-stretch items-center"><div className="w-full">
+            <AnimatePresence mode="wait">
+              <motion.div
+                key={active}
+                initial={{ opacity: 0, y: 14, scale: 0.98 }}
+                animate={{ opacity: 1, y: 0, scale: 1 }}
+                exit={{ opacity: 0, y: -10 }}
+                transition={{ duration: 0.3 }}>
+                <ServiceVisual index={active} />
+              </motion.div>
+            </AnimatePresence>
+          </div></div>
+        </div>
       </div>
     </section>
-  )
+  );
 }

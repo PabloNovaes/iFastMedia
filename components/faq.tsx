@@ -1,97 +1,79 @@
-"use client"
+"use client";
 
-import { useState } from "react"
-import { ChevronDown } from "lucide-react"
-import { motion, AnimatePresence } from "motion/react"
+import { Eyebrow } from "@/components/ui/eyebrow";
+import { PillLink } from "@/components/ui/pill-link";
+import { Reveal } from "@/components/ui/reveal";
+import { AnimatePresence, motion } from "motion/react";
+import { useState } from "react";
 
 const faqs = [
-  {
-    question: "Quanto costa realizzare un sito web?",
-    answer: "Il costo varia in base alle funzionalità richieste, al numero di pagine e agli obiettivi del progetto. Offriamo soluzioni personalizzate per ogni budget."
-  },
-  {
-    question: "Quanto tempo serve per vedere risultati con la SEO?",
-    answer: "Generalmente i primi risultati si possono osservare dopo alcuni mesi, mentre una crescita stabile richiede una strategia continuativa."
-  },
-  {
-    question: "Gestite anche i social media aziendali?",
-    answer: "Sì. Ci occupiamo di gestione completa dei social network, dalla creazione dei contenuti alle campagne sponsorizzate."
-  },
-  {
-    question: "Posso richiedere solo campagne pubblicitarie?",
-    answer: "Certamente. Possiamo gestire esclusivamente attività di advertising su Google, Facebook, Instagram e LinkedIn."
-  }
-]
+  { question: "Quanto costa realizzare un sito web?", answer: "Il costo varia in base alle funzionalità richieste, al numero di pagine e agli obiettivi del progetto. Offriamo soluzioni personalizzate per ogni budget." },
+  { question: "Quanto tempo serve per vedere risultati con la SEO?", answer: "Generalmente i primi risultati si possono osservare dopo alcuni mesi, mentre una crescita stabile richiede una strategia continuativa." },
+  { question: "Gestite anche i social media aziendali?", answer: "Sì. Ci occupiamo di gestione completa dei social network, dalla creazione dei contenuti alle campagne sponsorizzate." },
+  { question: "Posso richiedere solo campagne pubblicitarie?", answer: "Certamente. Possiamo gestire esclusivamente attività di advertising su Google, Facebook, Instagram e LinkedIn." },
+];
 
 export function FAQ() {
-  const [openIndex, setOpenIndex] = useState<number | null>(null)
+  const [open, setOpen] = useState<number | null>(0);
 
   return (
-    <section id="faq" className="w-full px-6 md:px-12 lg:px-20 py-20 md:py-32 border-t border-foreground/10">
-      <div className="max-w-3xl mx-auto">
-        <motion.div
-          initial={{ y: 20, opacity: 0 }}
-          whileInView={{ y: 0, opacity: 1 }}
-          viewport={{ once: true, margin: "-100px" }}
-          transition={{ duration: 0.5 }}
-          className="text-center mb-12"
-        >
-          <div className="inline-flex items-center gap-2 justify-center mb-4">
-            <span className="w-2 h-2 bg-primary rounded-sm shrink-0" />
-            <span className="text-xs font-medium tracking-widest uppercase text-foreground/50">FAQ</span>
-          </div>
-
-          <h2 className="text-foreground mt-4 text-3xl md:text-4xl lg:text-[50px] font-bold leading-none tracking-[-1px]">
-            Domande Frequenti
+    <section id="faq" className="w-full px-5 md:px-8 pb-16 md:pb-28">
+      <div className="max-w-6xl mx-auto grid lg:grid-cols-[1fr_1.3fr] gap-10 lg:gap-20">
+        <Reveal>
+          <Eyebrow label="FAQ" className="mb-6" />
+          <h2 className="text-ink text-[36px] md:text-5xl lg:text-[56px] leading-[1.02] tracking-[-0.045em]">
+            Domande <span className="marker-lime">frequenti</span>.
           </h2>
-        </motion.div>
+          <p className="mt-5 text-ink/60 max-w-sm leading-relaxed">
+            Non trovi la risposta che cerchi? Scrivici, ti rispondiamo entro un giorno lavorativo.
+          </p>
+          <PillLink href="#contact" className="mt-8">
+            Parla con noi
+          </PillLink>
+        </Reveal>
 
-        <div className="space-y-3">
-          {faqs.map((faq, index) => (
-            <motion.div
-              key={index}
-              initial={{ y: 20, opacity: 0 }}
-              whileInView={{ y: 0, opacity: 1 }}
-              viewport={{ once: true, margin: "-50px" }}
-              transition={{ duration: 0.4, delay: index * 0.05 }}
-              className="rounded-2xl border border-foreground/8 bg-foreground/[0.03] px-5 overflow-hidden"
-            >
-              <motion.button
-                onClick={() => setOpenIndex(openIndex === index ? null : index)}
-                className="w-full flex items-center justify-between py-5 text-left group"
-                whileHover={{ x: 3 }}
-                transition={{ duration: 0.2 }}
-              >
-                <span className="flex items-center gap-4">
-                  <span className="text-sm text-foreground/35 font-medium">0{index + 1}</span>
-                  <span className="font-medium text-foreground tracking-tight group-hover:text-primary transition-colors">{faq.question}</span>
-                </span>
-                <motion.div
-                  animate={{ rotate: openIndex === index ? 180 : 0 }}
-                  transition={{ duration: 0.3 }}
-                >
-                  <ChevronDown className="w-5 h-5 text-foreground/40" />
-                </motion.div>
-              </motion.button>
-              <AnimatePresence>
-                {openIndex === index && (
-                  <motion.div
-                    initial={{ height: 0, opacity: 0 }}
-                    animate={{ height: "auto", opacity: 1 }}
-                    exit={{ height: 0, opacity: 0 }}
-                    transition={{ duration: 0.3, ease: "easeInOut" }}
-                    className="overflow-hidden"
-                  >
-                    <div className="pb-5 pl-10">
-                      <p className="text-foreground/50">{faq.answer}</p>
-                    </div>
-                  </motion.div>
-                )}
-              </AnimatePresence>
-            </motion.div>
-          ))}
+        <div className="border-t border-line">
+          {faqs.map((f, i) => {
+            const on = open === i;
+            return (
+              <div key={f.question} className="border-b border-line">
+                <button
+                  onClick={() => setOpen(on ? null : i)}
+                  aria-expanded={on}
+                  className="w-full flex items-center justify-between gap-6 py-6 text-left">
+                  <span className="flex items-baseline gap-5">
+                    <span className="text-xs text-ink/40 tabular-nums">0{i + 1}</span>
+                    <span className="text-xl md:text-2xl tracking-[-0.035em]">{f.question}</span>
+                  </span>
+                  <span
+                    className={`relative grid place-items-center w-9 h-9 rounded-full shrink-0 transition-colors duration-300 ${
+                      on ? "bg-ink" : "bg-paper"
+                    }`}>
+                    <i className={`absolute w-3 h-px ${on ? "bg-lime" : "bg-ink"}`} />
+                    <i
+                      className={`absolute w-px h-3 transition-transform duration-300 ${
+                        on ? "bg-lime rotate-90" : "bg-ink"
+                      }`}
+                    />
+                  </span>
+                </button>
+                <AnimatePresence initial={false}>
+                  {on && (
+                    <motion.div
+                      initial={{ height: 0, opacity: 0 }}
+                      animate={{ height: "auto", opacity: 1 }}
+                      exit={{ height: 0, opacity: 0 }}
+                      transition={{ duration: 0.3, ease: "easeInOut" }}
+                      className="overflow-hidden">
+                      <p className="pb-6 pl-9 md:pl-10 pr-14 text-ink/60 leading-relaxed max-w-xl">{f.answer}</p>
+                    </motion.div>
+                  )}
+                </AnimatePresence>
+              </div>
+            );
+          })}
         </div>
       </div>
     </section>
-  )
+  );
 }

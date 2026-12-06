@@ -1,9 +1,11 @@
 "use client";
 
-import { ArrowUpRight, Menu, X, Zap } from "lucide-react";
+import { ArrowUpRight01Icon, Cancel01Icon, Menu01Icon } from "@hugeicons/core-free-icons";
+import { HugeiconsIcon } from "@hugeicons/react";
 import { AnimatePresence, motion } from "motion/react";
 import Link from "next/link";
-import { useEffect, useState } from "react";
+import { useCallback, useEffect, useState } from "react";
+import { PillLink } from "@/components/ui/pill-link";
 
 const navLinks = [
   { href: "#about", label: "Chi Siamo" },
@@ -13,149 +15,196 @@ const navLinks = [
   { href: "#faq", label: "FAQ" },
 ];
 
-export function Header({ variant = "overlay" }: { variant?: "overlay" | "static" }) {
-  const [mobileMenuOpen, setMobileMenuOpen] = useState(false);
+function Logo({ className = "" }: { className?: string }) {
+  return (
+    <Link href="/" className={`flex items-center gap-2.5 ${className}`}>
+      <span className="grid place-items-center w-8 h-8 rounded-[10px] bg-ink">
+        <svg width="16" height="16" viewBox="0 0 16 16" fill="none" aria-hidden>
+          <path d="M3 4h10M3 8h7M3 12h4" stroke="#22B8CF" strokeWidth="2" strokeLinecap="round" />
+        </svg>
+      </span>
+      <span className="text-[17px] font-medium tracking-[-0.03em] text-ink">
+        WebFast<span className="text-ink/40">.agency</span>
+      </span>
+    </Link>
+  );
+}
+
+const EASE = [0.76, 0, 0.24, 1] as const;
+
+function MobileHeader() {
+  const [open, setOpen] = useState(false);
+  const [vh, setVh] = useState(800);
+
+  const toggle = useCallback(() => {
+    setVh(window.innerHeight);
+    setOpen((o) => !o);
+  }, []);
 
   useEffect(() => {
-    document.body.style.overflow = mobileMenuOpen ? "hidden" : "";
+    document.body.style.overflow = open ? "hidden" : "";
+    const onKey = (e: KeyboardEvent) => e.key === "Escape" && setOpen(false);
+    window.addEventListener("keydown", onKey);
     return () => {
       document.body.style.overflow = "";
+      window.removeEventListener("keydown", onKey);
     };
-  }, [mobileMenuOpen]);
+  }, [open]);
+
+  const go = (href: string) => (e: React.MouseEvent) => {
+    e.preventDefault();
+    setOpen(false);
+    window.setTimeout(() => document.querySelector(href)?.scrollIntoView({ behavior: "smooth" }), 450);
+  };
 
   return (
     <motion.header
-      initial={{ y: -20, opacity: 0 }}
-      animate={{ y: 0, opacity: 1 }}
-      transition={{ duration: 0.5, ease: "easeOut" }}
-      className={
-        variant === "overlay"
-          ? "absolute top-0 inset-x-0 z-50 p-4 sm:p-6 md:p-8 md:pt-4 md:pr-4"
-          : "relative z-50 bg-neutral-950 border-b border-white/5 p-4"
-      }>
-      <nav className="grid grid-cols-[auto_1fr_auto] items-center max-w-7xl mx-auto">
-        <Link href="/" className="flex items-center gap-0.5">
-          <Zap className="w-5 h-5 scale-y-150 -mx-0.5 text-primary fill-primary" />
-        </Link>
+      initial={{ top: 12, left: 12, right: 12, height: 56, borderRadius: 28, y: -20, opacity: 0 }}
+      animate={{
+        top: open ? 0 : 12,
+        left: open ? 0 : 12,
+        right: open ? 0 : 12,
+        height: open ? vh : 56,
+        borderRadius: open ? 0 : 28,
+        y: 0,
+        opacity: 1,
+        backgroundColor: open ? "rgba(255,255,255,1)" : "rgba(255,255,255,0.85)",
+        boxShadow: open ? "0 0 0 rgba(14,20,17,0)" : "0 8px 30px -12px rgba(14,20,17,0.18)",
+        borderColor: open ? "rgba(228,230,226,0)" : "rgba(228,230,226,1)",
+      }}
+      transition={{ duration: 0.7, ease: EASE }}
+      className="md:hidden fixed z-[60] overflow-hidden border backdrop-blur-xl flex flex-col">
+      {/* faixa de destaque que cresce junto com o painel */}
+      <motion.span
+        aria-hidden
+        initial={false}
+        animate={{ scaleX: open ? 1 : 0, opacity: open ? 1 : 0 }}
+        transition={{ duration: 0.6, ease: EASE, delay: open ? 0.25 : 0 }}
+        className="absolute top-0 inset-x-0 h-[3px] bg-lime origin-left"
+      />
 
-        <div className="hidden md:flex items-center justify-center gap-5 lg:gap-8 min-w-0 px-4">
-          {navLinks.map((link, index) => (
-            <motion.div
-              key={link.href}
-              initial={{ y: -10, opacity: 0 }}
-              animate={{ y: 0, opacity: 1 }}
-              transition={{ duration: 0.3, delay: index * 0.1 }}>
-              <Link
-                href={link.href}
-                className="text-sm tracking-wide text-white/70 hover:text-white transition-colors duration-300 whitespace-nowrap">
-                {link.label}
-              </Link>
-            </motion.div>
-          ))}
-        </div>
+      <motion.div
+        initial={false}
+        animate={{
+          height: open ? 72 : 56,
+          paddingLeft: open ? 20 : 16,
+          paddingRight: open ? 20 : 8,
+        }}
+        transition={{ duration: 0.7, ease: EASE }}
+        className="shrink-0 flex items-center justify-between">
+        <Logo />
+        <motion.button
+          onClick={toggle}
+          aria-label={open ? "Chiudi il menu di navigazione" : "Apri il menu di navigazione"}
+          aria-expanded={open}
+          initial={false}
+          animate={{ backgroundColor: open ? "#f3f4f1" : "#0e1411", color: open ? "#0e1411" : "#ffffff" }}
+          transition={{ duration: 0.4 }}
+          whileTap={{ scale: 0.92 }}
+          className="relative grid place-items-center w-10 h-10 rounded-full">
+          <AnimatePresence mode="wait" initial={false}>
+            <motion.span
+              key={open ? "x" : "m"}
+              initial={{ rotate: open ? -90 : 90, opacity: 0, scale: 0.6 }}
+              animate={{ rotate: 0, opacity: 1, scale: 1 }}
+              exit={{ rotate: open ? 90 : -90, opacity: 0, scale: 0.6 }}
+              transition={{ duration: 0.2 }}
+              className="grid place-items-center">
+              <HugeiconsIcon icon={open ? Cancel01Icon : Menu01Icon} className="w-5 h-5" />
+            </motion.span>
+          </AnimatePresence>
+        </motion.button>
+      </motion.div>
 
-        <div className="flex items-center justify-end gap-2">
-          <motion.div
-            initial={{ x: 20, opacity: 0 }}
-            animate={{ x: 0, opacity: 1 }}
-            transition={{ duration: 0.4, delay: 0.3 }}>
-            <Link
-              href="#contact"
-              className="hidden sm:flex items-center gap-1.5 px-4 py-2.5 rounded-full text-sm font-medium bg-white border border-transparent text-gray-950 hover:bg-white/90 transition-colors duration-300">
-              Consulenza Gratuita
-              <ArrowUpRight className="w-3.5 h-3.5" />
-            </Link>
-          </motion.div>
-
-          {/* Mobile Menu Button */}
-          <motion.button
-            initial={{ opacity: 0, scale: 0.9 }}
-            animate={{ opacity: 1, scale: 1 }}
-            whileTap={{ scale: 0.9 }}
-            whileHover={{ scale: 1.05 }}
-            transition={{ duration: 0.3, delay: 0.3 }}
-            onClick={() => setMobileMenuOpen(true)}
-            aria-label="Apri il menu di navigazione"
-            aria-expanded={mobileMenuOpen}
-            className="md:hidden flex items-center justify-center w-11 h-11 rounded-full bg-primary text-white shadow-lg shadow-primary/40 hover:bg-primary/90 hover:shadow-xl hover:shadow-primary/50 transition-all duration-300">
-            <Menu className="w-5 h-5" />
-          </motion.button>
-        </div>
-      </nav>
-
-      {/* Full-screen Mobile Menu */}
       <AnimatePresence>
-        {mobileMenuOpen && (
+        {open && (
           <motion.div
-            initial={{ opacity: 0 }}
-            animate={{ opacity: 1 }}
-            exit={{ opacity: 0 }}
-            transition={{ duration: 0.25 }}
+            key="panel"
+            initial={{ opacity: 1 }}
+            exit={{ opacity: 0, transition: { duration: 0.15 } }}
             role="dialog"
             aria-modal="true"
-            className="md:hidden fixed inset-0 z-[60] bg-background flex flex-col">
-            <div className="flex items-center justify-between px-6 py-4">
-              <Link
-                href="/"
-                onClick={() => setMobileMenuOpen(false)}
-                className="flex items-center gap-0.5">
-                <span className="font-bold text-xl tracking-tight text-foreground">
-                  Web
-                </span>
-                <span className="font-bold text-xl tracking-tight text-foreground">
-                  Fa
-                </span>
-                <Zap className="w-5 h-5 -mx-0.5 text-primary fill-primary" />
-                <span className="font-bold text-xl tracking-tight text-foreground">
-                  t
-                </span>
-                <span className="font-bold text-xl tracking-tight ml-0.5 text-primary">
-                  Agency
-                </span>
-              </Link>
-              <motion.button
-                whileTap={{ scale: 0.9 }}
-                onClick={() => setMobileMenuOpen(false)}
-                aria-label="Chiudi il menu di navigazione"
-                className="flex items-center justify-center w-11 h-11 -mr-2 rounded-full text-foreground hover:bg-foreground/5 transition-colors duration-300">
-                <X className="w-6 h-6" />
-              </motion.button>
-            </div>
-
-            <nav className="flex-1 flex flex-col justify-center px-6">
-              {navLinks.map((link, index) => (
-                <motion.div
-                  key={link.href}
-                  initial={{ x: -24, opacity: 0 }}
-                  animate={{ x: 0, opacity: 1 }}
-                  transition={{ duration: 0.3, delay: 0.05 + index * 0.05 }}>
-                  <Link
-                    href={link.href}
-                    onClick={() => setMobileMenuOpen(false)}
-                    className="group flex items-center justify-between py-4 text-3xl font-bold tracking-tight text-foreground border-b border-foreground/10">
-                    {link.label}
-                    <ArrowUpRight className="w-6 h-6 text-foreground/25 transition-transform duration-300 group-hover:translate-x-0.5 group-hover:-translate-y-0.5" />
-                  </Link>
-                </motion.div>
+            className="flex-1 flex flex-col border-t border-line">
+            <nav className="flex-1 flex flex-col justify-center px-5">
+              {navLinks.map((l, i) => (
+                <div key={l.href} className="relative overflow-hidden">
+                  <motion.div
+                    initial={{ y: "110%" }}
+                    animate={{ y: 0 }}
+                    transition={{ duration: 0.7, ease: [0.22, 1, 0.36, 1], delay: 0.3 + i * 0.07 }}>
+                    <Link
+                      href={l.href}
+                      onClick={go(l.href)}
+                      className="flex items-center justify-between py-4 text-[34px] leading-none tracking-[-0.04em]">
+                      <span className="flex items-baseline gap-3">
+                        <span className="text-xs tabular-nums text-ink/35 tracking-normal">0{i + 1}</span>
+                        {l.label}
+                      </span>
+                      <HugeiconsIcon icon={ArrowUpRight01Icon} className="w-6 h-6 text-ink/30" />
+                    </Link>
+                  </motion.div>
+                  <motion.span
+                    aria-hidden
+                    initial={{ scaleX: 0 }}
+                    animate={{ scaleX: 1 }}
+                    transition={{ duration: 0.8, ease: EASE, delay: 0.35 + i * 0.07 }}
+                    className="absolute bottom-0 inset-x-0 h-px bg-line origin-left"
+                  />
+                </div>
               ))}
             </nav>
 
             <motion.div
-              initial={{ y: 16, opacity: 0 }}
+              initial={{ y: 24, opacity: 0 }}
               animate={{ y: 0, opacity: 1 }}
-              transition={{ duration: 0.3, delay: 0.3 }}
-              className="p-6">
-              <Link
-                href="#contact"
-                onClick={() => setMobileMenuOpen(false)}
-                className="flex items-center justify-center gap-2 bg-primary hover:bg-primary/90 text-white py-4 rounded-full text-base font-semibold w-full transition-colors duration-300">
-                Consulenza Gratuita
-                <ArrowUpRight className="w-5 h-5" />
-              </Link>
+              transition={{ duration: 0.6, ease: [0.22, 1, 0.36, 1], delay: 0.65 }}
+              className="p-5 pb-8 flex flex-col gap-4">
+              <div onClick={go("#contact")}>
+                <PillLink href="#contact" className="w-full justify-center">
+                  Consulenza Gratuita
+                </PillLink>
+              </div>
+              <div className="flex items-center justify-between text-xs text-ink/45">
+                <span>hello@webfastagency.it</span>
+                <span>Milano, Italia</span>
+              </div>
             </motion.div>
           </motion.div>
         )}
       </AnimatePresence>
     </motion.header>
+  );
+}
+
+export function Header() {
+  return (
+    <>
+      <MobileHeader />
+
+      <motion.header
+        initial={{ y: -20, opacity: 0 }}
+        animate={{ y: 0, opacity: 1 }}
+        transition={{ duration: 0.5, ease: "easeOut" }}
+        className="hidden md:block fixed top-4 inset-x-0 z-50 px-6">
+        <nav className="mx-auto max-w-6xl flex items-center justify-between h-[60px] rounded-full bg-white/85 backdrop-blur-xl border border-line pl-5 pr-2 shadow-[0_8px_30px_-12px_rgba(14,20,17,0.18)]">
+          <Logo />
+
+          <div className="flex items-center gap-1">
+            {navLinks.map((l) => (
+              <Link
+                key={l.href}
+                href={l.href}
+                className="px-3.5 py-2 rounded-full text-sm text-ink/65 hover:text-ink hover:bg-paper transition-colors">
+                {l.label}
+              </Link>
+            ))}
+          </div>
+
+          <PillLink href="#contact" size="sm">
+            Consulenza Gratuita
+          </PillLink>
+        </nav>
+      </motion.header>
+    </>
   );
 }

@@ -4,31 +4,38 @@
 @custom-variant dark (&:is(.dark *));
 
 :root {
-  --background: oklch(1 0 0);
-  --foreground: oklch(0.16 0 0);
+  --background: #ffffff;
+  --foreground: #0e1411;
   --card: oklch(1 0 0);
   --card-foreground: oklch(0.16 0 0);
   --popover: oklch(1 0 0);
   --popover-foreground: oklch(0.16 0 0);
-  --primary: #446ef4;
-  --primary-foreground: oklch(1 0 0);
-  --secondary: oklch(0.96 0 0);
-  --secondary-foreground: oklch(0.16 0 0);
-  --muted: oklch(0.96 0 0);
-  --muted-foreground: oklch(0.45 0 0);
-  --accent: oklch(0.68 0.15 228);
-  --accent-foreground: oklch(1 0 0);
+  --primary: #0e1411;
+  --primary-foreground: #ffffff;
+  --secondary: #f3f4f1;
+  --secondary-foreground: #0e1411;
+  --muted: #f3f4f1;
+  --muted-foreground: #5f6a64;
+  --accent: #22B8CF;
+  --accent-foreground: #0e1411;
   --destructive: oklch(0.577 0.245 27.325);
   --destructive-foreground: oklch(1 0 0);
-  --border: oklch(0 0 0 / 9%);
+  --border: #e4e6e2;
   --input: oklch(0 0 0 / 12%);
-  --ring: oklch(0.68 0.15 228);
+  --ring: #22B8CF;
   --radius: 0.625rem;
 }
 
 @theme inline {
-  --font-sans: var(--font-plus-jakarta), "Arial", sans-serif;
-  --font-heading: var(--font-plus-jakarta), "Arial", sans-serif;
+  --font-sans: var(--font-inter-tight), "Inter", "Arial", sans-serif;
+  --font-heading: var(--font-inter-tight), "Inter", "Arial", sans-serif;
+  --color-ink: #0e1411;
+  --color-forest: #0f2a31;
+  --color-forest-2: #16383f;
+  --color-lime: #22B8CF;
+  --color-lime-tint: #d9f3f8;
+  --color-paper: #f3f4f1;
+  --color-line: #e4e6e2;
   --color-background: var(--background);
   --color-foreground: var(--foreground);
   --color-card: var(--card);
@@ -67,52 +74,62 @@
   h1,
   h2,
   h3,
-  h4,
-  h5,
-  h6 {
-    @apply font-sans tracking-tight;
-    letter-spacing: -0.02em;
-  }
-  h1 {
-    @apply text-4xl md:text-5xl lg:text-6xl font-bold leading-[1.1];
-  }
-  h2 {
-    @apply text-3xl md:text-4xl lg:text-5xl font-bold leading-[1.15];
-  }
-  h3 {
-    @apply text-xl md:text-2xl font-semibold leading-[1.2];
+  h4 {
+    @apply font-sans font-normal;
+    letter-spacing: -0.04em;
+    text-wrap: balance;
   }
   p {
-    @apply leading-[1.7] tracking-[0.01em];
+    text-wrap: pretty;
   }
   ::selection {
-    background-color: var(--primary);
-    color: white;
+    background-color: var(--color-lime);
+    color: var(--color-ink);
   }
 }
 
 @layer utilities {
-  .bg-noise {
-    position: relative;
-    isolation: isolate;
+  .marker-lime {
+    background: linear-gradient(transparent 58%, var(--color-lime) 58%, var(--color-lime) 92%, transparent 92%);
+    padding: 0 0.08em;
+    margin: 0 -0.08em;
+    -webkit-box-decoration-break: clone;
+    box-decoration-break: clone;
   }
-  .bg-noise::before {
-    content: "";
-    position: absolute;
-    inset: 0;
-    z-index: 1;
-    pointer-events: none;
-    opacity: 0.35;
-    mix-blend-mode: overlay;
-    background-image: url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' width='120' height='120'%3E%3Cfilter id='n'%3E%3CfeTurbulence type='fractalNoise' baseFrequency='0.9' numOctaves='2' stitchTiles='stitch'/%3E%3CfeColorMatrix type='matrix' values='0 0 0 0 1 0 0 0 0 1 0 0 0 0 1 0 0 0 0.35 0'/%3E%3C/filter%3E%3Crect width='100%25' height='100%25' filter='url(%23n)'/%3E%3C/svg%3E");
+  .marker-soft {
+    background: linear-gradient(transparent 58%, rgba(34, 184, 207, 0.34) 58%, rgba(34, 184, 207, 0.34) 92%, transparent 92%);
+    padding: 0 0.08em;
+    margin: 0 -0.08em;
+    -webkit-box-decoration-break: clone;
+    box-decoration-break: clone;
   }
-  .text-gradient {
-    background-image: linear-gradient(120deg, var(--primary), color-mix(in oklch, var(--primary) 60%, white));
-    -webkit-background-clip: text;
-    background-clip: text;
+  .outline-soft {
     color: transparent;
+    -webkit-text-stroke: 1.5px rgba(14, 20, 17, 0.5);
+    transition: color 0.4s, -webkit-text-stroke-color 0.4s;
   }
-  .card-glow {
-    box-shadow: 0 0 0 1px rgba(0, 0, 0, 0.04), 0 20px 40px -20px rgba(0, 0, 0, 0.15);
+  .outline-soft-dark {
+    color: transparent;
+    -webkit-text-stroke: 1.5px rgba(255, 255, 255, 0.22);
   }
+  .shadow-float {
+    box-shadow:
+      0 1px 0 rgba(14, 20, 17, 0.04),
+      0 24px 48px -24px rgba(14, 20, 17, 0.28);
+  }
+  .grid-dots {
+    background-image: radial-gradient(rgba(14, 20, 17, 0.09) 1px, transparent 1px);
+    background-size: 22px 22px;
+  }
+}
+
+@keyframes marquee {
+  from { transform: translateX(0); }
+  to { transform: translateX(-50%); }
+}
+.animate-marquee {
+  animation: marquee 38s linear infinite;
+}
+@media (prefers-reduced-motion: reduce) {
+  .animate-marquee { animation: none; }
 }

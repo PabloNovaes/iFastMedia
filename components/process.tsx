@@ -1,76 +1,53 @@
-"use client"
+"use client";
 
-import { motion } from "motion/react"
-import { Search, Compass, Hammer, LineChart } from "lucide-react"
+import { Eyebrow } from "@/components/ui/eyebrow";
+import { Reveal } from "@/components/ui/reveal";
 
 const steps = [
-  {
-    icon: Search,
-    title: "Analisi",
-    description: "Studiamo il tuo mercato, i competitor e il target di riferimento."
-  },
-  {
-    icon: Compass,
-    title: "Strategia",
-    description: "Definiamo un piano operativo con obiettivi chiari e KPI misurabili."
-  },
-  {
-    icon: Hammer,
-    title: "Sviluppo",
-    description: "Realizziamo il sito web, i contenuti e le campagne pubblicitarie."
-  },
-  {
-    icon: LineChart,
-    title: "Ottimizzazione",
-    description: "Monitoriamo costantemente le performance per migliorare i risultati nel tempo."
-  }
-]
+  { title: "Analisi e Strategia", description: "Studiamo a fondo il tuo brand, i tuoi obiettivi e il tuo pubblico. Attraverso discussioni collaborative e ricerca, costruiamo una roadmap chiara su misura per te." },
+  { title: "Design e Creatività", description: "Trasformiamo la strategia in un'identità visiva coerente: sito, contenuti e campagne che parlano la lingua del tuo brand." },
+  { title: "Sviluppo e Lancio", description: "Realizziamo il sito web, le campagne pubblicitarie e i contenuti social, testando ogni dettaglio prima del lancio ufficiale." },
+  { title: "Ottimizzazione Continua", description: "Monitoriamo costantemente le performance e ottimizziamo la strategia nel tempo per migliorare sempre i risultati." },
+];
 
 export function Process() {
   return (
-    <section id="process" className="w-full px-6 md:px-12 lg:px-20 py-20 md:py-32 border-t border-foreground/10">
-      <div className="max-w-7xl mx-auto">
-        <motion.div
-          initial={{ y: 20, opacity: 0 }}
-          whileInView={{ y: 0, opacity: 1 }}
-          viewport={{ once: true, margin: "-100px" }}
-          transition={{ duration: 0.5 }}
-          className="text-center mb-16"
-        >
-          <div className="inline-flex items-center gap-2 justify-center">
-            <span className="w-2 h-2 bg-primary rounded-sm shrink-0" />
-            <span className="text-xs font-medium tracking-widest uppercase text-foreground/50">Come Lavoriamo</span>
-          </div>
-
-          <h2 className="text-foreground mt-4 text-3xl md:text-4xl lg:text-[50px] font-bold leading-none tracking-[-1px]">
-            Il Nostro Metodo
+    <section id="process" className="w-full px-5 md:px-8 py-16 md:py-28">
+      <div className="max-w-6xl mx-auto">
+        <Reveal className="text-center mb-12 md:mb-16">
+          <Eyebrow label="Come Lavoriamo" className="mb-6" />
+          <h2 className="mx-auto max-w-3xl text-ink text-[36px] md:text-5xl lg:text-[56px] leading-[1.02] tracking-[-0.045em]">
+            Dall&apos;idea all&apos;impatto: il nostro metodo lo rende <span className="marker-lime">semplice</span>.
           </h2>
-        </motion.div>
+        </Reveal>
 
-        <div className="relative grid grid-cols-1 md:grid-cols-4 gap-10 md:gap-6">
-          <div className="hidden md:block absolute top-7 left-[12.5%] right-[12.5%] h-px bg-foreground/10" />
-
-          {steps.map((step, index) => (
-            <motion.div
-              key={step.title}
-              initial={{ y: 24, opacity: 0 }}
-              whileInView={{ y: 0, opacity: 1 }}
-              viewport={{ once: true, margin: "-50px" }}
-              transition={{ duration: 0.5, delay: index * 0.1 }}
-              className="relative flex md:flex-col items-start md:items-center gap-4 md:gap-5 md:text-center"
-            >
-              <div className="relative z-10 shrink-0 w-14 h-14 rounded-full bg-background border border-primary/30 flex items-center justify-center">
-                <step.icon className="w-5 h-5 text-primary" />
+        <div className="grid sm:grid-cols-2 lg:grid-cols-4 gap-3 md:gap-4">
+          {steps.map((s, i) => (
+            <Reveal
+              key={s.title}
+              delay={i * 0.07}
+              className="group relative rounded-[28px] bg-paper p-6 md:p-7 min-h-[300px] md:min-h-[360px] flex flex-col justify-between transition-colors duration-500 hover:bg-forest hover:text-white">
+              <div className="flex items-start justify-between">
+                <span className="text-xs text-ink/45 group-hover:text-white/50">0{i + 1}</span>
+                <span className="flex gap-1.5">
+                  {steps.map((_, d) => (
+                    <i
+                      key={d}
+                      className={`w-2 h-2 rounded-full transition-colors ${
+                        d <= i ? "bg-ink group-hover:bg-lime" : "bg-ink/12 group-hover:bg-white/15"
+                      }`}
+                    />
+                  ))}
+                </span>
               </div>
               <div>
-                <span className="text-xs text-foreground/35 font-medium tracking-widest uppercase">0{index + 1}</span>
-                <h3 className="text-lg font-semibold text-foreground mt-1 mb-2 tracking-tight">{step.title}</h3>
-                <p className="text-foreground/50 text-sm max-w-[220px] md:mx-auto">{step.description}</p>
+                <h3 className="text-[26px] leading-[1.05] tracking-[-0.04em] mb-3 lg:min-h-[2.1em]">{s.title}</h3>
+                <p className="text-sm leading-relaxed text-ink/60 group-hover:text-white/65">{s.description}</p>
               </div>
-            </motion.div>
+            </Reveal>
           ))}
         </div>
       </div>
     </section>
-  )
+  );
 }

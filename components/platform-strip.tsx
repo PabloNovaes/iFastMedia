@@ -1,36 +1,33 @@
-"use client";
-
-import { Sparkle } from "lucide-react";
-import { motion } from "motion/react";
-
-const platforms = ["Google Ads", "Meta Ads", "Instagram", "TikTok", "LinkedIn"];
+const items = [
+  "Immobiliare",
+  "Ristorazione",
+  "E-commerce",
+  "Servizi B2B",
+  "Turismo",
+  "Healthcare",
+  "Studi Professionali",
+  "Industria",
+];
 
 export function PlatformStrip() {
+  const row = [...items, ...items];
   return (
-    <section className="w-full px-6 md:px-12 lg:px-20 py-8 border-b border-foreground/10">
-      <motion.div
-        initial={{ opacity: 0 }}
-        whileInView={{ opacity: 1 }}
-        viewport={{ once: true }}
-        transition={{ duration: 0.5 }}
-        className="max-w-7xl mx-auto flex flex-col md:flex-row items-center gap-6 md:gap-10">
-        <div className="flex items-center gap-2 shrink-0">
-          <Sparkle className="w-4 h-4 text-primary fill-primary" />
-          <span className="text-xs font-medium tracking-wide text-foreground/50 max-w-[160px] md:max-w-none">
-            Lavoriamo con le principali piattaforme
-          </span>
-        </div>
-
-        <div className="flex flex-wrap items-center justify-center md:justify-start gap-x-10 gap-y-3">
-          {platforms.map((platform) => (
+    <section aria-label="Settori serviti" className="w-full py-14 md:py-20">
+      <p className="text-center text-[11px] font-medium uppercase tracking-[0.16em] text-ink/45 mb-8 px-5">
+        Progetti e collaborazioni con aziende e professionisti
+      </p>
+      <div className="relative overflow-hidden [mask-image:linear-gradient(to_right,transparent,black_12%,black_88%,transparent)]">
+        <div className="flex w-max animate-marquee gap-12 md:gap-16 pr-12 md:pr-16">
+          {row.map((t, i) => (
             <span
-              key={platform}
-              className="text-lg font-bold tracking-tight text-foreground/25 hover:text-foreground/60 transition-colors duration-300">
-              {platform}
+              key={i}
+              className="flex items-center gap-12 md:gap-16 text-2xl md:text-4xl tracking-[-0.04em] text-ink/80 whitespace-nowrap">
+              {t}
+              <span className="w-2 h-2 rounded-full bg-lime border border-ink/30" />
             </span>
           ))}
         </div>
-      </motion.div>
+      </div>
     </section>
   );
 }
